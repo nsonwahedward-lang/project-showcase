@@ -1,54 +1,73 @@
-// --- 1. Category Filter Logic ---
 const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".card");
+const projectCards = document.querySelectorAll(".project-card");
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    // Update active button styling
+    const selectedCategory = button.dataset.category;
+
     filterButtons.forEach((btn) => btn.classList.remove("active"));
     button.classList.add("active");
 
-    const selectedCategory = button.dataset.filter;
-
-    // Show or hide cards based on category
     projectCards.forEach((card) => {
-      if (selectedCategory === "all" || card.dataset.category === selectedCategory) {
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
+      const cardCategory = card.dataset.category;
+      const matches = selectedCategory === "all" || cardCategory === selectedCategory;
+      card.style.display = matches ? "flex" : "none";
     });
   });
 });
 
-// --- 2. Modal Pop-up Logic ---
 const modal = document.getElementById("projectModal");
 const closeModalBtn = document.getElementById("closeModal");
 const modalTitle = document.getElementById("modalTitle");
-const modalTech = document.getElementById("modalTech");
-const modalDesc = document.getElementById("modalDesc");
-const detailButtons = document.querySelectorAll(".details-btn");
+const modalTools = document.getElementById("modalTools");
+const modalDescription = document.getElementById("modalDescription");
 
-detailButtons.forEach((btn) => {
+document.querySelectorAll(".details-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    modalTitle.textContent = btn.dataset.title;
-    modalTech.textContent = `Tools & Tech: ${btn.dataset.tech}`;
-    modalDesc.textContent = btn.dataset.desc;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
+    const card = btn.closest(".project-card");
+    if (!card || !modal) return;
+
+    modalTitle.textContent = card.dataset.title || "Project Details";
+    modalTools.textContent = card.dataset.tools ? `Tools: ${card.dataset.tools}` : "";
+    modalDescription.textContent = card.dataset.description || "";
+    modal.hidden = false;
   });
 });
 
-function closeModal() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
+function hideModal() {
+  if (modal) {
+    modal.hidden = true;
+  }
 }
 
-closeModalBtn.addEventListener("click", closeModal);
+if (closeModalBtn) {
+  closeModalBtn.addEventListener("click", hideModal);
+}
 
-// Close modal if user clicks outside the box
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) {
-    closeModal();
+if (modal) {
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      hideModal();
+    }
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    hideModal();
   }
 });
+
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nameInput = document.getElementById("nameInput");
+    const visitorName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : "there";
+
+    formStatus.textContent = `Thanks, ${visitorName}! Your message has been noted.`;
+    contactForm.reset();
+  });
+}
