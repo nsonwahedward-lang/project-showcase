@@ -3,26 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Starter Site</title>
-  <!-- Connects the CSS file -->
+  <title>Project Showcase</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Welcome to My Site</h1>
-    <p>Built from scratch with HTML, CSS, and JavaScript.</p>
+  <header class="site-header">
+    <h1>Project Showcase</h1>
+    <p>Selected work across web development, design, and engineering.</p>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Interactive Demo</h2>
-      <p id="message">Click the button below to test your JavaScript connection.</p>
-      <button id="actionBtn">Click Me</button>
+  <main class="container">
+    <nav class="filter-bar" aria-label="Filter projects by category">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="web">Web Dev</button>
+      <button class="filter-btn" data-category="design">3D &amp; Design</button>
+      <button class="filter-btn" data-category="engineering">Engineering</button>
+    </nav>
+
+    <section class="projects-grid" id="projectsGrid">
+      <article
+        class="project-card"
+        data-category="web"
+        data-title="Interactive Web App"
+        data-tools="HTML, CSS, JavaScript"
+        data-description="A responsive web application with dynamic filtering, clean UI layout, and interactive components."
+      >
+        <span class="tag">Web Dev</span>
+        <h2>Interactive Web App</h2>
+        <p>Responsive interface with filtering and modal previews.</p>
+        <button class="details-btn" type="button">View Details</button>
+      </article>
+
+      <article
+        class="project-card"
+        data-category="design"
+        data-title="3D Facility Visualizer"
+        data-tools="WebGL, 3D Modeling, UI Design"
+        data-description="An interactive concept for exploring stadium and sports facility layouts in 3D."
+      >
+        <span class="tag">3D &amp; Design</span>
+        <h2>3D Facility Visualizer</h2>
+        <p>Spatial layout concept for sports venues and facilities.</p>
+        <button class="details-btn" type="button">View Details</button>
+      </article>
+
+      <article
+        class="project-card"
+        data-category="engineering"
+        data-title="Site Materials &amp; Workflow Study"
+        data-tools="Research, Field Data, Analysis"
+        data-description="Structured research examining construction site material handling, loss prevention, and workflow efficiency."
+      >
+        <span class="tag">Engineering</span>
+        <h2>Site Materials Study</h2>
+        <p>Research and findings on site material management.</p>
+        <button class="details-btn" type="button">View Details</button>
+      </article>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <h2>Contact</h2>
+      <p>Want to collaborate or discuss a project? Reach out directly.</p>
+      <form id="contactForm" class="contact-form">
+        <input type="text" id="nameInput" placeholder="Your name" required />
+        <input type="email" id="emailInput" placeholder="Your email" required />
+        <textarea id="messageInput" rows="4" placeholder="Your message" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+      <p id="formStatus" class="form-status" aria-live="polite"></p>
     </section>
   </main>
 
-  <!-- Connects the JavaScript file right before the body closes -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close modal">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-tools" id="modalTools"></p>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
-
