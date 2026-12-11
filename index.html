@@ -3,221 +3,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Construction Tender Notices — Government &amp; Private Agencies</title>
+  <title>BuildGh | Tender Showcase, Material Marketplace &amp; BOQ Control</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <h1>Construction Tender Portal</h1>
-    <p>Active construction tender advertisements from government authorities and private agencies.</p>
-  </header>
 
-  <main class="container">
-    <div class="controls-panel">
-      <div class="filter-group">
-        <span class="filter-label">Agency Type:</span>
-        <nav class="agency-bar" aria-label="Filter tenders by agency type">
-          <button class="agency-btn active" data-agency="all" type="button">All Agencies</button>
-          <button class="agency-btn" data-agency="government" type="button">Government</button>
-          <button class="agency-btn" data-agency="private" type="button">Private Agency</button>
-        </nav>
+  <!-- Top Live Commodity Ticker -->
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <span class="badge-live">LIVE GHANA INDEX</span>
+      <div class="ticker-items" id="tickerItems">
+        <span>42.5R Cement (Accra): <strong>GHS 108.00</strong></span>
+        <span>•</span>
+        <span>16mm High-Tensile Steel: <strong>GHS 11,450/ton</strong></span>
+        <span>•</span>
+        <span>20mm Quarry Chippings: <strong>GHS 4,200/trip</strong></span>
+        <span>•</span>
+        <span>6" Solid Sandcrete Blocks: <strong>GHS 11.50/unit</strong></span>
       </div>
-
-      <div class="filter-group">
-        <span class="filter-label">Construction Section:</span>
-        <nav class="filter-bar" aria-label="Filter tenders by construction section">
-          <button class="filter-btn active" data-category="all" type="button">All Sections</button>
-          <button class="filter-btn" data-category="housing" type="button">Housing</button>
-          <button class="filter-btn" data-category="roads" type="button">Roads</button>
-          <button class="filter-btn" data-category="bridges" type="button">Bridges</button>
-          <button class="filter-btn" data-category="dams" type="button">Dams</button>
-          <button class="filter-btn" data-category="plants" type="button">Plants</button>
-          <button class="filter-btn" data-category="drainage" type="button">Drainage</button>
-          <button class="filter-btn" data-category="water-pipes" type="button">Water Pipes</button>
-        </nav>
-      </div>
-    </div>
-
-    <section class="projects-grid" id="projectsGrid">
-      <!-- HOUSING -->
-      <article
-        class="project-card"
-        data-agency="government"
-        data-category="housing"
-        data-ref="TND/GOV/HSG-101"
-        data-issuer="Municipal Housing Authority (Government)"
-        data-deadline="15 Jan 2027, 14:00 GMT"
-        data-title="Construction of 120-Unit Affordable Residential Blocks"
-        data-tools="Category D2/K2+, Bid Security 2%, Pre-Tender Site Visit Required"
-        data-description="Invitation for tenders to construct reinforced concrete residential apartment blocks, internal access walkways, external lighting, and perimeter fencing across two urban plots."
-      >
-        <div class="card-top">
-          <span class="tag">Housing</span>
-          <span class="agency-badge gov">Government</span>
-        </div>
-        <h2>120-Unit Residential Blocks</h2>
-        <p class="ref-code">Ref: TND/GOV/HSG-101</p>
-        <p>Municipal Housing Authority — Deadline: 15 Jan 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-
-      <!-- ROADS -->
-      <article
-        class="project-card"
-        data-agency="government"
-        data-category="roads"
-        data-ref="TND/GOV/RDS-204"
-        data-issuer="Regional Highway Directorate (Government)"
-        data-deadline="22 Jan 2027, 11:00 GMT"
-        data-title="Asphaltic Concrete Rehabilitation of 18 km Feeder &amp; Trunk Link"
-        data-tools="Category A2/B2+, Tax &amp; Statutory Clearances, 18-Month Completion"
-        data-description="Works include sub-base stabilization, crushed aggregate base course, bituminous surfacing, road line markings, and traffic signage along an 18 km corridor."
-      >
-        <div class="card-top">
-          <span class="tag">Roads</span>
-          <span class="agency-badge gov">Government</span>
-        </div>
-        <h2>18 km Road Rehabilitation</h2>
-        <p class="ref-code">Ref: TND/GOV/RDS-204</p>
-        <p>Regional Highway Directorate — Deadline: 22 Jan 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-
-      <!-- BRIDGES -->
-      <article
-        class="project-card"
-        data-agency="government"
-        data-category="bridges"
-        data-ref="TND/GOV/BRG-309"
-        data-issuer="National Infrastructure &amp; Bridges Board (Government)"
-        data-deadline="04 Feb 2027, 15:00 GMT"
-        data-title="Pre-Stressed Concrete Box-Girder River Crossing Bridge"
-        data-tools="Heavy Civil Bridge Class, Bank Guarantee, Structural Method Statement"
-        data-description="Design-build or build-only tender for a two-lane concrete bridge span over a seasonal river basin, including piled abutments, piers, approach embankments, and guardrails."
-      >
-        <div class="card-top">
-          <span class="tag">Bridges</span>
-          <span class="agency-badge gov">Government</span>
-        </div>
-        <h2>River Crossing Bridge</h2>
-        <p class="ref-code">Ref: TND/GOV/BRG-309</p>
-        <p>National Bridges Board — Deadline: 04 Feb 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-
-      <!-- DAMS -->
-      <article
-        class="project-card"
-        data-agency="government"
-        data-category="dams"
-        data-ref="TND/GOV/DAM-412"
-        data-issuer="Water &amp; Irrigation Development Commission (Government)"
-        data-deadline="12 Feb 2027, 12:00 GMT"
-        data-title="Embankment Retention Dam &amp; Spillway Civil Works"
-        data-tools="Geotechnical Qualification, Spillway &amp; Clay Core Experience, 24 Months"
-        data-description="Construction of a zoned earth-rock embankment dam, concrete ogee spillway, stilling basin, and intake control structure to support agricultural irrigation and reservoir storage."
-      >
-        <div class="card-top">
-          <span class="tag">Dams</span>
-          <span class="agency-badge gov">Government</span>
-        </div>
-        <h2>Irrigation Retention Dam</h2>
-        <p class="ref-code">Ref: TND/GOV/DAM-412</p>
-        <p>Water &amp; Irrigation Commission — Deadline: 12 Feb 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-
-      <!-- PLANTS -->
-      <article
-        class="project-card"
-        data-agency="private"
-        data-category="plants"
-        data-ref="TND/PRV/PLT-518"
-        data-issuer="Apex Industrial &amp; Power Consortium (Private Agency)"
-        data-deadline="19 Jan 2027, 16:00 GMT"
-        data-title="Civil Foundations &amp; Utility Bay Construction for Processing Plant"
-        data-tools="Industrial EPC/Civil Scope, HSE Compliance, Equipment Foundations"
-        data-description="Private agency invitation for heavy machine foundations, bunded chemical/fuel containment slabs, steel-frame turbine/process hall civil bases, and internal plant roads."
-      >
-        <div class="card-top">
-          <span class="tag">Plants</span>
-          <span class="agency-badge prv">Private Agency</span>
-        </div>
-        <h2>Processing Plant Civil Works</h2>
-        <p class="ref-code">Ref: TND/PRV/PLT-518</p>
-        <p>Apex Industrial Consortium — Deadline: 19 Jan 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-
-      <!-- DRAINAGE -->
-      <article
-        class="project-card"
-        data-agency="government"
-        data-category="drainage"
-        data-ref="TND/GOV/DRN-605"
-        data-issuer="Metropolitan Storm Drainage Taskforce (Government)"
-        data-deadline="28 Jan 2027, 10:00 GMT"
-        data-title="Stormwater Concrete U-Drains &amp; Culvert Desilting/Extension"
-        data-tools="Drainage &amp; Culvert Works, Hydro-Test &amp; Invert Levels, 9 Months"
-        data-description="Construction of reinforced concrete lined U-drains, box culverts, and outfall channels to relieve flood bottlenecks along flood-prone urban collector routes."
-      >
-        <div class="card-top">
-          <span class="tag">Drainage</span>
-          <span class="agency-badge gov">Government</span>
-        </div>
-        <h2>Stormwater U-Drain Network</h2>
-        <p class="ref-code">Ref: TND/GOV/DRN-605</p>
-        <p>Metro Drainage Taskforce — Deadline: 28 Jan 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-
-      <!-- WATER PIPES -->
-      <article
-        class="project-card"
-        data-agency="private"
-        data-category="water-pipes"
-        data-ref="TND/PRV/WTR-710"
-        data-issuer="BlueLine Utility Services Ltd. (Private Agency)"
-        data-deadline="29 Jan 2027, 17:00 GMT"
-        data-title="Trunk Water Pipeline Trenching, Pipe Laying &amp; Valve Chambers"
-        data-tools="HDPE / Ductile Iron Piping, Pressure Testing, Reinstatement"
-        data-description="Private utility tender covering trench excavation, bedding, laying and jointing of transmission water mains, isolation valve chambers, and road surface reinstatement."
-      >
-        <div class="card-top">
-          <span class="tag">Water Pipes</span>
-          <span class="agency-badge prv">Private Agency</span>
-        </div>
-        <h2>Trunk Water Pipeline Works</h2>
-        <p class="ref-code">Ref: TND/PRV/WTR-710</p>
-        <p>BlueLine Utility Services — Deadline: 29 Jan 2027</p>
-        <button class="details-btn" type="button">View Tender Notice</button>
-      </article>
-    </section>
-
-    <section class="contact-section" id="bid-inquiry">
-      <h2>Tender Clarifications &amp; Submission Desk</h2>
-      <p>Request tender documentation, pre-bid meeting details, or confirm bid submission rules.</p>
-      <form id="contactForm" class="contact-form">
-        <input type="text" id="nameInput" placeholder="Contractor / Company name" required />
-        <input type="email" id="emailInput" placeholder="Official email address" required />
-        <input type="text" id="refInput" placeholder="Tender Reference No. (e.g., TND/GOV/RDS-204)" />
-        <textarea id="messageInput" rows="4" placeholder="Your question or inquiry" required></textarea>
-        <button type="submit" class="submit-btn">Submit Inquiry</button>
-      </form>
-      <p id="formStatus" class="form-status" aria-live="polite"></p>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="projectModal" hidden>
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModal" type="button" aria-label="Close modal">&times;</button>
-      <p class="modal-meta" id="modalMeta"></p>
-      <h2 id="modalTitle"></h2>
-      <p class="modal-tools" id="modalTools"></p>
-      <p id="modalDescription"></p>
-      <p class="modal-deadline" id="modalDeadline"></p>
     </div>
   </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">BG</span>
+        <div>
+          <strong>BuildGh</strong>
+          <small>Infrastructure &amp; Site Control</small>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#tenders">Tender Showcase</a>
+        <a href="#marketplace">Material Marketplace</a>
+        <a href="#cost-control">BOQ Cost Control</a>
+        <a href="#grn-verify">Waybill &amp; GRN</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section with Akosombo Dam Backdrop -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-tag">GHANA CIVIL &amp; BUILDING INFRASTRUCTURE PLATFORM</div>
+      <h1>Delivering Ghana’s Major Works With Zero Material Leakage</h1>
+      <p>
+        Explore national tenders across Housing, Roads, Bridges, Dams, Plants, Drainage, and Water Pipes—paired with live regional material pricing, escrow procurement, and real-time BOQ anti-theft tracking.
+      </p>
+      <div class="hero-actions">
+        <a href="#tenders" class="btn btn-primary">Explore Tender Lots</a>
+        <a href="#cost-control" class="btn btn-outline">Open BOQ Cost Tracker</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <h3>GHS 1.48B</h3>
+          <p>Active Tender Pipeline</p>
+        </div>
+        <div class="stat-box">
+          <h3>7 Sectors</h3>
+          <p>D1K1 / A1B1 / D3K3 Lots</p>
+        </div>
+        <div class="stat-box">
+          <h3>18.4%</h3>
+          <p>Avg. Site Pilferage Saved</p>
+        </div>
+        <div class="stat-box">
+          <h3>4 Regions</h3>
+          <p>Live Depot Price Feeds</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Construction Tender Showcase -->
+  <section id="tenders" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">01 / NATIONAL INFRASTRUCTURE PORTAL</span>
+          <h2>Active Construction Tender Showcase</h2>
+        </div>
+        <p class="section-desc">
+          Filter active public and private civil/building lots. Click <strong>"Load BOQ to Tracker"</strong> on any project to inspect and manage its material budget below.
+        </p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="filter-bar" id="tenderFilters">
+        <button class="filter-btn active" data-category="all">All Sectors (7)</button>
+        <button class="filter-btn" data-category="Housing">Housing</button>
+        <button class="filter-btn" data-category="Roads">Roads</button>
+        <button class="filter-btn" data-category="Bridges">Bridges</button>
+        <button class="filter-btn" data-category="Dams">Dams</button>
+        <button class="filter-btn" data-category="Plants">Plants</button>
+        <button class="filter-btn" data-category="Drainage">Drainage</button>
+        <button class="filter-btn" data-category="Water Pipes">Water Pipes</button>
+      </div>
+
+      <!-- Tender Grid -->
+      <div class="tender-grid" id="tenderGrid"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Regional Material Price Index & B2B Marketplace -->
+  <section id="marketplace" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">02 / B2B BULK PROCUREMENT &amp; ESCROW</span>
+          <h2>Regional Material Price Index &amp; RFQ Builder</h2>
+        </div>
+        <div class="region-selector">
+          <label for="regionSelect">Delivery Region:</label>
+          <select id="regionSelect">
+            <option value="Accra">Greater Accra (Tema / Accra)</option>
+            <option value="Kumasi">Ashanti Region (Kumasi)</option>
+            <option value="Takoradi">Western Region (Sekondi-Takoradi)</option>
+            <option value="Tamale">Northern Region (Tamale)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="marketplace-layout">
+        <!-- Left: Live Price Table & Order Builder -->
+        <div class="card">
+          <h3>Daily Benchmark Rates (<span id="selectedRegionLabel">Accra</span>)</h3>
+          <p class="muted">Factory-gate &amp; verified depot rates updated daily.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Material Specification</th>
+                  <th>Unit</th>
+                  <th>Index Rate</th>
+                  <th>Order Qty</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="materialTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="rfq-footer">
+            <div>
+              <span class="muted">Estimated Bulk Order Total:</span>
+              <h3 id="rfqGrandTotal">GHS 0.00</h3>
+            </div>
+            <button class="btn btn-primary" id="generateRfqBtn">Compare 3 Supplier Quotes</button>
+          </div>
+        </div>
+
+        <!-- Right: Supplier Comparison & Escrow Checkout -->
+        <div class="card">
+          <h3>Verified Supplier Quotes &amp; Milestone Escrow</h3>
+          <p class="muted">Funds are locked in escrow and only released after site GRN photo verification.</p>
+          <div id="supplierQuotesContainer" class="quotes-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Site Cost-Control & BOQ Anti-Theft Tracker -->
+  <section id="cost-control" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">03 / SITE COST-CONTROL &amp; ANTI-THEFT ENGINE</span>
+          <h2>BOQ vs. Actual Site Consumption Tracker</h2>
+        </div>
+        <div class="active-project-badge">
+          Active Site: <strong id="activeProjectName">Akosombo Spillway &amp; Embankment Reinforcement</strong>
+        </div>
+      </div>
+
+      <!-- Alert Banner (Hidden unless variance > 0%) -->
+      <div class="alert-banner hidden" id="varianceAlertBanner">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-body">
+          <strong>BOQ OVERRUN / PILFERAGE ALERT DETECTED</strong>
+          <p id="varianceAlertText"></p>
+        </div>
+        <button class="btn btn-whatsapp" id="sendWhatsappAlertBtn">Send WhatsApp Alert to MD</button>
+      </div>
+
+      <div class="cost-grid">
+        <!-- Left: BOQ Ledger -->
+        <div class="card">
+          <h3>Project Material BOQ Ledger</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>BOQ Allowed</th>
+                  <th>Issued to Site</th>
+                  <th>Utilization</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="boqLedgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Foreman Daily Issue Logger -->
+        <div class="card">
+          <h3>Log Daily Gang Material Issuance</h3>
+          <p class="muted">Simulate storekeeper issuing materials on site to test real-time variance alerts.</p>
+          <form id="issueForm" class="stack-form">
+            <div class="form-group">
+              <label for="issueMaterialSelect">Select BOQ Material</label>
+              <select id="issueMaterialSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="issueGangInput">Work Section / Trade Gang</label>
+              <input type="text" id="issueGangInput" value="Substructure Concrete &amp; Retaining Wall" required />
+            </div>
+            <div class="form-group">
+              <label for="issueQtyInput">Quantity Issued Today</label>
+              <input type="number" id="issueQtyInput" min="1" value="150" required />
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Record Site Issuance</button>
+          </form>
+
+          <div class="log-box">
+            <h4>Recent Site Issuance Audit Trail</h4>
+            <ul id="issuanceLogList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Digital 3-Way Waybill & GRN Verification -->
+  <section id="grn-verify" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">04 / GATE SECURITY &amp; ESCROW RELEASE</span>
+          <h2>3-Way Waybill &amp; Goods Received Note (GRN) Check</h2>
+        </div>
+        <p class="section-desc">
+          Compare Purchase Order quantities against actual offloaded counts at the site gate before releasing supplier escrow.
+        </p>
+      </div>
+
+      <div class="card grn-card">
+        <div class="grn-grid">
+          <div>
+            <span class="badge-escrow">ESCROW LOCKED: GHS 64,800.00</span>
+            <h3>Waybill #WB-GH-2026-884</h3>
+            <ul class="grn-meta">
+              <li><strong>Supplier:</strong> Tema Harbour Cement Depot Ltd</li>
+              <li><strong>Truck Reg:</strong> GN 4821-24 (Flatbed)</li>
+              <li><strong>GPS Gate Check:</strong> 6.2994° N, 0.0569° E (Verified On-Site)</li>
+              <li><strong>PO Ordered Qty:</strong> 600 Bags (42.5R OPC Cement)</li>
+            </ul>
+          </div>
+
+          <div class="grn-action-box">
+            <label for="offloadedQtyInput"><strong>Actual Counted Offloaded Bags:</strong></label>
+            <input type="number" id="offloadedQtyInput" value="572" min="0" max="700" />
+            <p class="muted" id="grnVarianceHint">Shortage detected: 28 bags missing from waybill.</p>
+            <button class="btn btn-primary full-width" id="verifyGrnBtn">Run 3-Way Verification</button>
+            <div id="grnResultBox" class="grn-result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>BuildGh</strong>
+        <p>Built for Ghanaian Contractors, Quantity Surveyors &amp; Infrastructure Developers.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#tenders">Tenders</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#cost-control">BOQ Tracker</a>
+        <a href="#grn-verify">GRN Audit</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tender Details Modal -->
+  <div class="modal hidden" id="tenderModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn">✕</button>
+      <span class="eyebrow" id="modalCategory">SECTOR</span>
+      <h2 id="modalTitle">Project Title</h2>
+      <p id="modalLocation" class="muted"></p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <p id="modalScope"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalLoadBoqBtn">Load Project BOQ into Cost Tracker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastBox"></div>
 
   <script src="script.js"></script>
 </body>
