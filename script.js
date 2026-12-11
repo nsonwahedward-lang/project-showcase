@@ -1,4 +1,73 @@
+const INDEX_BENCHMARKS = {
+  cement: { max: 140 },
+  steel: { max: 14000 },
+  chippings: { max: 6000 },
+  blocks: { max: 16 },
+  boards: { max: 120 }
+};
+
+function updateTopIndexBars(regionName, rates) {
+  const cols = document.querySelectorAll(".bar-plot-area .bar-col");
+  if (!cols.length || !rates) return;
+
+  const items = [
+    {
+      val: Number(rates.cement ?? 108),
+      text: `GHS ${Number(rates.cement ?? 108).toFixed(0)}`,
+      max: INDEX_BENCHMARKS.cement.max
+    },
+    {
+      val: Number(rates.steel ?? 11450),
+      text: `GHS ${Number(rates.steel ?? 11450).toLocaleString()}`,
+      max: INDEX_BENCHMARKS.steel.max
+    },
+    {
+      val: Number(rates.chippings ?? 4200),
+      text: `GHS ${Number(rates.chippings ?? 4200).toLocaleString()}`,
+      max: INDEX_BENCHMARKS.chippings.max
+    },
+    {
+      val: Number(rates.blocks ?? 11.5),
+      text: `GHS ${Number(rates.blocks ?? 11.5).toFixed(2)}`,
+      max: INDEX_BENCHMARKS.blocks.max
+    },
+    {
+      val: Number(rates.boards ?? 85),
+      text: `GHS ${Number(rates.boards ?? 85).toFixed(0)}`,
+      max: INDEX_BENCHMARKS.boards.max
+    }
+  ];
+
+  cols.forEach((col, index) => {
+    const item = items[index];
+    if (!item) return;
+
+    const valEl = col.querySelector(".bar-val");
+    const stickEl = col.querySelector(".bar-stick");
+
+    if (valEl) valEl.textContent = item.text;
+    if (stickEl) {
+      const pct = Math.max(12, Math.min(92, Math.round((item.val / item.max) * 100)));
+      stickEl.style.setProperty("--h", `${pct}%`);
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const savedTheme = localStorage.getItem("buildgh_theme");
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    if (themeToggleBtn) themeToggleBtn.textContent = "Light Mode";
+  }
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("buildgh_theme", isDark ? "dark" : "light");
+      themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    });
+  }
+});
   // =========================================================
   // 0. MOBILE MENU & TOAST HELPER
   // =========================================================
