@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BuildGh | Tender Showcase, Material Marketplace &amp; BOQ Control</title>
+  <title>BuildGh | Tender Showcase, 10-Region Depot Prices, Escrow &amp; Site Tracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
   <!-- Top Live Commodity Ticker -->
   <div class="ticker-bar">
     <div class="container ticker-inner">
-      <span class="badge-live">LIVE GHANA INDEX</span>
-      <div class="ticker-items" id="tickerItems">
+      <span class="badge-live">10-REGION GHANA INDEX</span>
+      <div class="ticker-items">
         <span>42.5R Cement (Accra): <strong>GHS 108.00</strong></span>
         <span>•</span>
         <span>16mm High-Tensile Steel: <strong>GHS 11,450/ton</strong></span>
@@ -20,6 +20,8 @@
         <span>20mm Quarry Chippings: <strong>GHS 4,200/trip</strong></span>
         <span>•</span>
         <span>6" Solid Sandcrete Blocks: <strong>GHS 11.50/unit</strong></span>
+        <span>•</span>
+        <span>Wawa Formwork Boards: <strong>GHS 85.00/board</strong></span>
       </div>
     </div>
   </div>
@@ -31,14 +33,14 @@
         <span class="brand-mark">BG</span>
         <div>
           <strong>BuildGh</strong>
-          <small>Infrastructure &amp; Site Control</small>
+          <small>Ghana Construction Control &amp; Intelligence</small>
         </div>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#tenders">Tender Showcase</a>
-        <a href="#marketplace">Material Marketplace</a>
-        <a href="#cost-control">BOQ Cost Control</a>
-        <a href="#grn-verify">Waybill &amp; GRN</a>
+        <a href="#depot-prices">10-Region Prices</a>
+        <a href="#escrow-verify">Escrow &amp; Delivery</a>
+        <a href="#site-tracker">Daily Site Tracker</a>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
     </div>
@@ -46,53 +48,54 @@
 
   <!-- Hero Section with Akosombo Dam Backdrop -->
   <section class="hero">
-    <div class="hero-overlay"></div>
     <div class="container hero-content">
       <div class="hero-tag">GHANA CIVIL &amp; BUILDING INFRASTRUCTURE PLATFORM</div>
-      <h1>Delivering Ghana’s Major Works With Zero Material Leakage</h1>
+      <h1>Transparent Tenders, Verified Depot Rates &amp; Real-Time Site Control</h1>
       <p>
-        Explore national tenders across Housing, Roads, Bridges, Dams, Plants, Drainage, and Water Pipes—paired with live regional material pricing, escrow procurement, and real-time BOQ anti-theft tracking.
+        Browse national infrastructure tenders with attached contract documents, verify depot prices across 10 regions of Ghana, reconcile deliveries in escrow before releasing funds, and audit daily site material usage down to the exact minute.
       </p>
       <div class="hero-actions">
-        <a href="#tenders" class="btn btn-primary">Explore Tender Lots</a>
-        <a href="#cost-control" class="btn btn-outline">Open BOQ Cost Tracker</a>
+        <a href="#tenders" class="btn btn-primary">Explore Tenders &amp; Docs</a>
+        <a href="#depot-prices" class="btn btn-outline">Check 10-Region Prices</a>
+        <a href="#site-tracker" class="btn btn-outline">Open Daily Site Tracker</a>
       </div>
 
       <div class="hero-stats">
         <div class="stat-box">
-          <h3>GHS 1.48B</h3>
-          <p>Active Tender Pipeline</p>
-        </div>
-        <div class="stat-box">
           <h3>7 Sectors</h3>
-          <p>D1K1 / A1B1 / D3K3 Lots</p>
+          <p>Tenders + Document Vault</p>
         </div>
         <div class="stat-box">
-          <h3>18.4%</h3>
-          <p>Avg. Site Pilferage Saved</p>
+          <h3>10 Regions</h3>
+          <p>Verified Depot Price Feeds</p>
         </div>
         <div class="stat-box">
-          <h3>4 Regions</h3>
-          <p>Live Depot Price Feeds</p>
+          <h3>100% Match</h3>
+          <p>Escrow Delivery Gate Check</p>
+        </div>
+        <div class="stat-box">
+          <h3>Live % Audit</h3>
+          <p>Supervisor Plan vs. Manager Log</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 1: Construction Tender Showcase -->
+  <!-- =========================================================
+       SECTION 1: TENDER SHOWCASE & IMPORTANT DOCUMENTS
+       ========================================================= -->
   <section id="tenders" class="section">
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">01 / NATIONAL INFRASTRUCTURE PORTAL</span>
-          <h2>Active Construction Tender Showcase</h2>
+          <span class="eyebrow">01 / NATIONAL TENDER SHOWCASE &amp; DOCUMENT VAULT</span>
+          <h2>Construction Tenders &amp; Contract Documents</h2>
         </div>
         <p class="section-desc">
-          Filter active public and private civil/building lots. Click <strong>"Load BOQ to Tracker"</strong> on any project to inspect and manage its material budget below.
+          Filter active lots across 7 sectors. Inspect required <strong>Tender Documents</strong> (STD, Drawings, BOQ, Site Visit Cert) or load any project’s BOQ into the Daily Site Tracker.
         </p>
       </div>
 
-      <!-- Category Filter Buttons -->
       <div class="filter-bar" id="tenderFilters">
         <button class="filter-btn active" data-category="all">All Sectors (7)</button>
         <button class="filter-btn" data-category="Housing">Housing</button>
@@ -104,175 +107,292 @@
         <button class="filter-btn" data-category="Water Pipes">Water Pipes</button>
       </div>
 
-      <!-- Tender Grid -->
       <div class="tender-grid" id="tenderGrid"></div>
     </div>
   </section>
 
-  <!-- Section 2: Regional Material Price Index & B2B Marketplace -->
-  <section id="marketplace" class="section section-alt">
+  <!-- =========================================================
+       SECTION 2: 10-REGION VERIFIED DEPOT PRICE INDEX
+       ========================================================= -->
+  <section id="depot-prices" class="section section-alt">
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">02 / B2B BULK PROCUREMENT &amp; ESCROW</span>
-          <h2>Regional Material Price Index &amp; RFQ Builder</h2>
+          <span class="eyebrow">02 / VERIFIED DEPOT PRICE INTELLIGENCE</span>
+          <h2>10-Region Ghana Material Price Board</h2>
         </div>
         <div class="region-selector">
-          <label for="regionSelect">Delivery Region:</label>
+          <label for="regionSelect"><strong>Select Region:</strong></label>
           <select id="regionSelect">
-            <option value="Accra">Greater Accra (Tema / Accra)</option>
-            <option value="Kumasi">Ashanti Region (Kumasi)</option>
-            <option value="Takoradi">Western Region (Sekondi-Takoradi)</option>
-            <option value="Tamale">Northern Region (Tamale)</option>
+            <option value="Greater Accra">Greater Accra Region</option>
+            <option value="Ashanti">Ashanti Region</option>
+            <option value="Western">Western Region</option>
+            <option value="Central">Central Region</option>
+            <option value="Eastern">Eastern Region</option>
+            <option value="Northern">Northern Region</option>
+            <option value="Volta">Volta Region</option>
+            <option value="Bono">Bono Region</option>
+            <option value="Upper East">Upper East Region</option>
+            <option value="Upper West">Upper West Region</option>
           </select>
         </div>
       </div>
 
-      <div class="marketplace-layout">
-        <!-- Left: Live Price Table & Order Builder -->
-        <div class="card">
-          <h3>Daily Benchmark Rates (<span id="selectedRegionLabel">Accra</span>)</h3>
-          <p class="muted">Factory-gate &amp; verified depot rates updated daily.</p>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Material Specification</th>
-                  <th>Unit</th>
-                  <th>Index Rate</th>
-                  <th>Order Qty</th>
-                  <th>Subtotal</th>
-                </tr>
-              </thead>
-              <tbody id="materialTableBody"></tbody>
-            </table>
+      <div class="card">
+        <div class="price-board-top">
+          <div>
+            <h3>Verified Depot Rates — <span id="selectedRegionLabel">Greater Accra Region</span></h3>
+            <p class="muted">Benchmark prices sourced directly from verified regional depots. Use the estimator column to budget your order.</p>
           </div>
-
-          <div class="rfq-footer">
-            <div>
-              <span class="muted">Estimated Bulk Order Total:</span>
-              <h3 id="rfqGrandTotal">GHS 0.00</h3>
-            </div>
-            <button class="btn btn-primary" id="generateRfqBtn">Compare 3 Supplier Quotes</button>
+          <div class="estimator-summary">
+            <span>Estimated Material Budget:</span>
+            <strong id="budgetGrandTotal">GHS 0.00</strong>
           </div>
         </div>
 
-        <!-- Right: Supplier Comparison & Escrow Checkout -->
-        <div class="card">
-          <h3>Verified Supplier Quotes &amp; Milestone Escrow</h3>
-          <p class="muted">Funds are locked in escrow and only released after site GRN photo verification.</p>
-          <div id="supplierQuotesContainer" class="quotes-list"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Material Specification</th>
+                <th>Verified Depot Source</th>
+                <th>Unit</th>
+                <th>Depot Price (GHS)</th>
+                <th>Budget Qty</th>
+                <th>Estimated Cost</th>
+              </tr>
+            </thead>
+            <tbody id="depotTableBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Site Cost-Control & BOQ Anti-Theft Tracker -->
-  <section id="cost-control" class="section">
+  <!-- =========================================================
+       SECTION 3: DEDICATED ESCROW & DELIVERY RECONCILIATION
+       ========================================================= -->
+  <section id="escrow-verify" class="section">
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">03 / SITE COST-CONTROL &amp; ANTI-THEFT ENGINE</span>
-          <h2>BOQ vs. Actual Site Consumption Tracker</h2>
-        </div>
-        <div class="active-project-badge">
-          Active Site: <strong id="activeProjectName">Akosombo Spillway &amp; Embankment Reinforcement</strong>
-        </div>
-      </div>
-
-      <!-- Alert Banner (Hidden unless variance > 0%) -->
-      <div class="alert-banner hidden" id="varianceAlertBanner">
-        <div class="alert-icon">⚠️</div>
-        <div class="alert-body">
-          <strong>BOQ OVERRUN / PILFERAGE ALERT DETECTED</strong>
-          <p id="varianceAlertText"></p>
-        </div>
-        <button class="btn btn-whatsapp" id="sendWhatsappAlertBtn">Send WhatsApp Alert to MD</button>
-      </div>
-
-      <div class="cost-grid">
-        <!-- Left: BOQ Ledger -->
-        <div class="card">
-          <h3>Project Material BOQ Ledger</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Material</th>
-                  <th>BOQ Allowed</th>
-                  <th>Issued to Site</th>
-                  <th>Utilization</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="boqLedgerBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Right: Foreman Daily Issue Logger -->
-        <div class="card">
-          <h3>Log Daily Gang Material Issuance</h3>
-          <p class="muted">Simulate storekeeper issuing materials on site to test real-time variance alerts.</p>
-          <form id="issueForm" class="stack-form">
-            <div class="form-group">
-              <label for="issueMaterialSelect">Select BOQ Material</label>
-              <select id="issueMaterialSelect"></select>
-            </div>
-            <div class="form-group">
-              <label for="issueGangInput">Work Section / Trade Gang</label>
-              <input type="text" id="issueGangInput" value="Substructure Concrete &amp; Retaining Wall" required />
-            </div>
-            <div class="form-group">
-              <label for="issueQtyInput">Quantity Issued Today</label>
-              <input type="number" id="issueQtyInput" min="1" value="150" required />
-            </div>
-            <button type="submit" class="btn btn-primary full-width">Record Site Issuance</button>
-          </form>
-
-          <div class="log-box">
-            <h4>Recent Site Issuance Audit Trail</h4>
-            <ul id="issuanceLogList"></ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Digital 3-Way Waybill & GRN Verification -->
-  <section id="grn-verify" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">04 / GATE SECURITY &amp; ESCROW RELEASE</span>
-          <h2>3-Way Waybill &amp; Goods Received Note (GRN) Check</h2>
+          <span class="eyebrow">03 / ESCROW &amp; GATE RECONCILIATION ENGINE</span>
+          <h2>Order, Invoice &amp; Actual Delivery Verification</h2>
         </div>
         <p class="section-desc">
-          Compare Purchase Order quantities against actual offloaded counts at the site gate before releasing supplier escrow.
+          Log your depot order list, dates, invoice details, and what actually arrived on site. BuildGh verifies the counts before releasing escrowed funds to the depot.
         </p>
       </div>
 
-      <div class="card grn-card">
-        <div class="grn-grid">
-          <div>
-            <span class="badge-escrow">ESCROW LOCKED: GHS 64,800.00</span>
-            <h3>Waybill #WB-GH-2026-884</h3>
-            <ul class="grn-meta">
-              <li><strong>Supplier:</strong> Tema Harbour Cement Depot Ltd</li>
-              <li><strong>Truck Reg:</strong> GN 4821-24 (Flatbed)</li>
-              <li><strong>GPS Gate Check:</strong> 6.2994° N, 0.0569° E (Verified On-Site)</li>
-              <li><strong>PO Ordered Qty:</strong> 600 Bags (42.5R OPC Cement)</li>
-            </ul>
+      <div class="escrow-layout">
+        <!-- Left: Contractor Order & Delivery Input Form -->
+        <div class="card">
+          <h3>Submit Order &amp; Delivery Record for Escrow Payout</h3>
+          <form id="escrowForm" class="stack-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="escrowDepotInput">Verified Depot Name</label>
+                <input type="text" id="escrowDepotInput" value="Tema Harbour Cement & Steel Depot" required />
+              </div>
+              <div class="form-group">
+                <label for="escrowInvoiceNo">Invoice Number</label>
+                <input type="text" id="escrowInvoiceNo" value="INV-GH-2026-409" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="escrowOrderDate">Date of Order</label>
+                <input type="date" id="escrowOrderDate" value="2026-12-09" required />
+              </div>
+              <div class="form-group">
+                <label for="escrowDeliveryDate">Date of Delivery</label>
+                <input type="date" id="escrowDeliveryDate" value="2026-12-11" required />
+              </div>
+              <div class="form-group">
+                <label for="escrowInvoiceAmount">Invoice Total (GHS)</label>
+                <input type="number" id="escrowInvoiceAmount" value="99150" min="1" step="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="escrowInvoiceFile">Attach Depot Invoice / Waybill Scan (PDF or Image)</label>
+              <input type="file" id="escrowInvoiceFile" accept=".pdf,.png,.jpg,.jpeg" />
+            </div>
+
+            <div class="items-compare-box">
+              <div class="items-compare-header">
+                <strong>Order List vs. Things Actually Delivered</strong>
+                <button type="button" class="btn btn-secondary btn-sm" id="addEscrowItemBtn">+ Add Line Item</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table compact-table">
+                  <thead>
+                    <tr>
+                      <th>Material Item</th>
+                      <th>Unit Price (GHS)</th>
+                      <th>Ordered Qty</th>
+                      <th>Actually Delivered</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="escrowItemsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Verify Delivery &amp; Process Escrow Release</button>
+          </form>
+        </div>
+
+        <!-- Right: Verification Verdict & Escrow Ledger -->
+        <div class="card">
+          <h3>Escrow Processing Verdict</h3>
+          <p class="muted">Automated audit comparing ordered items against offloaded gate counts.</p>
+
+          <div id="escrowVerdictBox" class="verdict-placeholder">
+            Fill in or adjust the ordered vs. delivered quantities on the left and click <strong>"Verify Delivery &amp; Process Escrow Release"</strong> to run the audit.
           </div>
 
-          <div class="grn-action-box">
-            <label for="offloadedQtyInput"><strong>Actual Counted Offloaded Bags:</strong></label>
-            <input type="number" id="offloadedQtyInput" value="572" min="0" max="700" />
-            <p class="muted" id="grnVarianceHint">Shortage detected: 28 bags missing from waybill.</p>
-            <button class="btn btn-primary full-width" id="verifyGrnBtn">Run 3-Way Verification</button>
-            <div id="grnResultBox" class="grn-result"></div>
+          <div class="log-box">
+            <h4>Processed Escrow Audit History</h4>
+            <ul id="escrowHistoryList">
+              <li><strong>INV-GH-2026-388:</strong> GHS 43,200.00 released to Kumasi Buoho Quarry (100% Match).</li>
+            </ul>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: EXPANDED DAILY SITE SCHEDULE & MATERIAL TRACKER
+       ========================================================= -->
+  <section id="site-tracker" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">04 / DAILY SCHEDULE &amp; TIMESTAMPED USAGE CONTROL</span>
+          <h2>Site Supervisor Plan vs. Site Manager Actual Usage</h2>
+        </div>
+        <div class="active-project-badge">
+          Active Project: <strong id="activeProjectName">Akosombo Spillway &amp; Embankment Reinforcement</strong>
+        </div>
+      </div>
+
+      <!-- Alert Banner when Today's Usage > 100% of Daily Schedule OR > Overall BOQ -->
+      <div class="alert-banner hidden" id="varianceAlertBanner">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-body">
+          <strong>MATERIAL OVERRUN / USAGE VARIANCE DETECTED</strong>
+          <p id="varianceAlertText"></p>
+        </div>
+        <button class="btn btn-whatsapp" id="sendWhatsappAlertBtn">Send Alert to Project Director</button>
+      </div>
+
+      <!-- Dual Entry Forms: Site Supervisor Schedule + Site Manager Timestamped Log -->
+      <div class="dual-role-grid">
+        <!-- Role A: Site Supervisor Daily Schedule -->
+        <div class="card role-card supervisor-border">
+          <span class="role-badge badge-supervisor">ROLE 1: SITE SUPERVISOR</span>
+          <h3>Set Today’s Work Schedule &amp; Planned Resources</h3>
+          <p class="muted">Supervisor enters the day's scheduled task and target resource allocation.</p>
+
+          <form id="supervisorForm" class="stack-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="scheduleDateInput">Schedule Date</label>
+                <input type="date" id="scheduleDateInput" value="2026-12-11" required />
+              </div>
+              <div class="form-group">
+                <label for="scheduleTradeInput">Scheduled Activity / Trade</label>
+                <input type="text" id="scheduleTradeInput" value="Ground Floor Columns &amp; Ring Beam Concreting" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="planMaterialSelect">Material Resource</label>
+                <select id="planMaterialSelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="planQtyInput">Planned Qty for Today</label>
+                <input type="number" id="planQtyInput" min="1" value="120" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-secondary full-width">Save Supervisor Daily Resource Plan</button>
+          </form>
+        </div>
+
+        <!-- Role B: Site Manager Exact-Time Usage Recorder -->
+        <div class="card role-card manager-border">
+          <span class="role-badge badge-manager">ROLE 2: SITE MANAGER</span>
+          <h3>Record Exact-Time Material Usage</h3>
+          <p class="muted">Site Manager records actual materials drawn and used with the exact timestamp.</p>
+
+          <form id="managerUsageForm" class="stack-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="usageMaterialSelect">Material Used</label>
+                <select id="usageMaterialSelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="usageTimeInput">Exact Time of Usage</label>
+                <input type="time" id="usageTimeInput" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="usageQtyInput">Actual Quantity Used</label>
+                <input type="number" id="usageQtyInput" min="1" value="45" required />
+              </div>
+              <div class="form-group">
+                <label for="usageSectionInput">Site Zone / Gang</label>
+                <input type="text" id="usageSectionInput" value="Grid A1–A6 Concrete Crew" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Record Timestamped Usage</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Comprehensive Multi-Material Percentage Table -->
+      <div class="card mt-24">
+        <div class="ledger-header">
+          <div>
+            <h3>Expanded Site Material Usage &amp; Percentage Breakdown</h3>
+            <p class="muted" id="activeScheduleBanner">Active Schedule: <strong>Ground Floor Columns &amp; Ring Beam Concreting</strong> (2026-12-11)</p>
+          </div>
+          <div class="overall-metric">
+            <span>Overall Daily Plan Utilization:</span>
+            <strong id="overallDailyPct">0.0%</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Site Material</th>
+                <th>Today's Planned (Supervisor)</th>
+                <th>Actual Used Today (Manager)</th>
+                <th>Today's Usage %</th>
+                <th>Project BOQ Total</th>
+                <th>Cumulative BOQ %</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="siteMaterialTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Exact-Time Chronological Audit Trail -->
+        <div class="log-box">
+          <h4>Exact-Time Site Manager Usage Log (Chronological Audit Trail)</h4>
+          <ul id="timestampLogList"></ul>
         </div>
       </div>
     </div>
@@ -283,18 +403,18 @@
     <div class="container footer-inner">
       <div>
         <strong>BuildGh</strong>
-        <p>Built for Ghanaian Contractors, Quantity Surveyors &amp; Infrastructure Developers.</p>
+        <p>Built for Ghanaian Contractors, Site Supervisors, Site Managers &amp; Quantity Surveyors.</p>
       </div>
       <div class="footer-links">
         <a href="#tenders">Tenders</a>
-        <a href="#marketplace">Marketplace</a>
-        <a href="#cost-control">BOQ Tracker</a>
-        <a href="#grn-verify">GRN Audit</a>
+        <a href="#depot-prices">10-Region Prices</a>
+        <a href="#escrow-verify">Escrow</a>
+        <a href="#site-tracker">Site Tracker</a>
       </div>
     </div>
   </footer>
 
-  <!-- Tender Details Modal -->
+  <!-- Tender Details & Documents Modal -->
   <div class="modal hidden" id="tenderModal">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-card">
@@ -303,9 +423,15 @@
       <h2 id="modalTitle">Project Title</h2>
       <p id="modalLocation" class="muted"></p>
       <div class="modal-specs" id="modalSpecs"></div>
-      <p id="modalScope"></p>
+      <p id="modalScope" class="modal-scope-text"></p>
+
+      <div class="doc-vault">
+        <h4>Important Tender Documents</h4>
+        <div class="doc-list" id="modalDocList"></div>
+      </div>
+
       <div class="modal-actions">
-        <button class="btn btn-primary" id="modalLoadBoqBtn">Load Project BOQ into Cost Tracker</button>
+        <button class="btn btn-primary full-width" id="modalLoadBoqBtn">Load Project BOQ into Daily Site Tracker</button>
       </div>
     </div>
   </div>
