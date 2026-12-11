@@ -29,8 +29,8 @@ body {
   line-height: 1.6;
   background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(7, 13, 25, 0.68), rgba(7, 13, 25, 0.86)),
-    url("IMG-1777.jpeg");
+    linear-gradient(rgba(7, 13, 25, 0.58), rgba(7, 13, 25, 0.76)),
+    url("IMG_1777.jpeg");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -175,10 +175,10 @@ a {
   cursor: pointer;
 }
 
-/* Hero Section with Number 1 Oxford Street */
+/* Hero Section */
 .hero {
   padding: 4rem 0 3.25rem;
-  background: linear-gradient(180deg, rgba(7, 13, 25, 0.45) 0%, rgba(7, 13, 25, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(7, 13, 25, 0.35) 0%, rgba(7, 13, 25, 0.68) 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -298,14 +298,11 @@ a {
 }
 
 /* Sections */
-.section {
-  padding: 3.5rem 0;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
+.section,
 .section-alt {
-  background-color: var(--surface-alt);
+  padding: 3.5rem 0;
+  background-color: transparent;
+  border-bottom: 1px solid var(--border);
 }
 
 .section-header {
