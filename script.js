@@ -1,640 +1,702 @@
-// ==========================================
-// 1. TENDER SHOWCASE + IMPORTANT DOCUMENTS
-// ==========================================
-const tendersData = [
-  {
-    id: "TND-01",
-    category: "Dams",
-    title: "Akosombo Spillway & Downstream Embankment Reinforcement",
-    location: "Akosombo, Eastern Region",
-    client: "Volta River Authority (VRA)",
-    contractorClass: "D1K1 / A1B1",
-    budget: "GHS 340,000,000",
-    deadline: "28 Jan 2027",
-    scope: "Mass concrete apron rehabilitation, rock-fill embankment protection, piezometer instrumentation, and spillway gate civil works.",
-    documents: [
-      { name: "Standard Tender Document (STD)", size: "2.4 MB PDF" },
-      { name: "Spillway Structural & Civil Drawings", size: "8.1 MB PDF" },
-      { name: "Priced & Unpriced Master BOQ", size: "1.1 MB XLSX" },
-      { name: "Mandatory Site Visit Certificate", size: "420 KB PDF" }
-    ],
-    materials: [
-      { id: "cement", name: "42.5R OPC Cement (50kg)", unit: "Bags", plannedToday: 250, usedToday: 180, boqTotal: 18000, boqUsed: 15200 },
-      { id: "steel", name: "16mm High-Tensile Iron Rods", unit: "Tons", plannedToday: 6, usedToday: 4, boqTotal: 420, boqUsed: 350 },
-      { id: "chippings", name: "20mm Granite Chippings", unit: "Trips (20m³)", plannedToday: 5, usedToday: 4, boqTotal: 260, boqUsed: 210 },
-      { id: "sand", name: "Washed River / Sharp Sand", unit: "Trips (20m³)", plannedToday: 4, usedToday: 3, boqTotal: 220, boqUsed: 175 },
-      { id: "timber", name: "Wawa Formwork Boards (1\"x12\")", unit: "Boards", plannedToday: 80, usedToday: 65, boqTotal: 4500, boqUsed: 3800 },
-      { id: "wire", name: "16-Gauge Binding Wire", unit: "Rolls (25kg)", plannedToday: 10, usedToday: 8, boqTotal: 600, boqUsed: 490 }
-    ]
-  },
-  {
-    id: "TND-02",
-    category: "Housing",
-    title: "450-Unit Affordable Modular Housing Estate (Phase II)",
-    location: "Pokuase, Greater Accra",
-    client: "Ministry of Works & Housing",
-    contractorClass: "D1K1 / D2K2",
-    budget: "GHS 215,000,000",
-    deadline: "14 Feb 2027",
-    scope: "Construction of 2- and 3-bedroom reinforced concrete frame and sandcrete block apartments with internal paved access roads.",
-    documents: [
-      { name: "National Competitive Tender (NCT) Pack", size: "3.1 MB PDF" },
-      { name: "Architectural & MEP Layouts", size: "11.4 MB PDF" },
-      { name: "Master Bill of Quantities (BOQ)", size: "1.6 MB XLSX" },
-      { name: "Geotechnical Soil Investigation Report", size: "4.0 MB PDF" }
-    ],
-    materials: [
-      { id: "cement", name: "42.5R OPC Cement (50kg)", unit: "Bags", plannedToday: 300, usedToday: 240, boqTotal: 24000, boqUsed: 21500 },
-      { id: "blocks", name: "6-Inch Solid Sandcrete Blocks", unit: "Units", plannedToday: 1800, usedToday: 1500, boqTotal: 185000, boqUsed: 160000 },
-      { id: "steel", name: "12mm & 16mm Reinforcement Steel", unit: "Tons", plannedToday: 4, usedToday: 3, boqTotal: 310, boqUsed: 275 },
-      { id: "sand", name: "Plastering & Mortar Sand", unit: "Trips (20m³)", plannedToday: 5, usedToday: 4, boqTotal: 410, boqUsed: 350 },
-      { id: "timber", name: "Wawa Formwork Boards (1\"x12\")", unit: "Boards", plannedToday: 110, usedToday: 90, boqTotal: 6200, boqUsed: 5400 },
-      { id: "nails", name: "3\" & 4\" Wire Nails", unit: "Boxes", plannedToday: 8, usedToday: 6, boqTotal: 450, boqUsed: 380 }
-    ]
-  },
-  {
-    id: "TND-03",
-    category: "Roads",
-    title: "Dualization of 24km Kumasi–Ejisu Arterial Bypass",
-    location: "Ejisu, Ashanti Region",
-    client: "Ghana Highway Authority (GHA)",
-    contractorClass: "A1B1",
-    budget: "GHS 410,000,000",
-    deadline: "05 Feb 2027",
-    scope: "Earthworks, crushed rock sub-base, asphaltic concrete binder and wearing courses, median barriers, and solar streetlights.",
-    documents: [
-      { name: "GHA Civil Works Tender Document", size: "3.8 MB PDF" },
-      { name: "Highway Alignment & Cross-Sections", size: "14.2 MB PDF" },
-      { name: "Roadworks BOQ & Rate Schedules", size: "1.9 MB XLSX" }
-    ],
-    materials: [
-      { id: "chippings", name: "Crushed Granite Aggregates", unit: "Trips (20m³)", plannedToday: 18, usedToday: 14, boqTotal: 950, boqUsed: 840 },
-      { id: "cement", name: "42.5R Cement (Culverts & Kerbs)", unit: "Bags", plannedToday: 180, usedToday: 150, boqTotal: 14000, boqUsed: 12900 },
-      { id: "steel", name: "16mm High-Tensile Iron Rods", unit: "Tons", plannedToday: 3, usedToday: 2, boqTotal: 190, boqUsed: 170 },
-      { id: "sand", name: "Sharp Sub-Base Sand", unit: "Trips (20m³)", plannedToday: 12, usedToday: 10, boqTotal: 680, boqUsed: 590 }
-    ]
-  },
-  {
-    id: "TND-04",
-    category: "Bridges",
-    title: "Pre-Stressed Concrete Bridge Over River Pra",
-    location: "Twifo Praso, Central Region",
-    client: "Department of Feeder Roads",
-    contractorClass: "A1B1 / A2B2",
-    budget: "GHS 128,500,000",
-    deadline: "19 Feb 2027",
-    scope: "Bored pile foundations, reinforced concrete piers, pre-stressed box girders, and 1.8km approach road embankments.",
-    documents: [
-      { name: "Bridge Works Tender Dossier", size: "2.9 MB PDF" },
-      { name: "Pier & Box Girder Structural Drawings", size: "9.5 MB PDF" },
-      { name: "Bridge & Approach BOQ", size: "1.3 MB XLSX" }
-    ],
-    materials: [
-      { id: "steel", name: "20mm & 25mm High-Tensile Steel", unit: "Tons", plannedToday: 8, usedToday: 7, boqTotal: 520, boqUsed: 480 },
-      { id: "cement", name: "42.5R Structural Cement", unit: "Bags", plannedToday: 220, usedToday: 190, boqTotal: 16500, boqUsed: 15800 },
-      { id: "chippings", name: "14mm & 20mm Washed Chippings", unit: "Trips (20m³)", plannedToday: 6, usedToday: 5, boqTotal: 310, boqUsed: 290 },
-      { id: "timber", name: "Marine Plywood & Shuttering Boards", unit: "Sheets", plannedToday: 40, usedToday: 35, boqTotal: 2100, boqUsed: 1850 }
-    ]
-  },
-  {
-    id: "TND-05",
-    category: "Plants",
-    title: "Takoradi Industrial Water Treatment & Pumping Plant",
-    location: "Sekondi-Takoradi, Western Region",
-    client: "Ghana Water Limited (GWL)",
-    contractorClass: "D1K1",
-    budget: "GHS 175,000,000",
-    deadline: "11 Mar 2027",
-    scope: "Reinforced concrete clarifier tanks, chemical dosing building, high-lift pump house, and electromechanical installation.",
-    documents: [
-      { name: "GWL Electro-Mechanical & Civil STD", size: "4.1 MB PDF" },
-      { name: "Clarifier Tank & P&ID Drawings", size: "10.2 MB PDF" },
-      { name: "Plant Construction BOQ", size: "1.5 MB XLSX" }
-    ],
-    materials: [
-      { id: "cement", name: "Sulfate-Resistant 42.5R Cement", unit: "Bags", plannedToday: 160, usedToday: 140, boqTotal: 12000, boqUsed: 10900 },
-      { id: "steel", name: "16mm High-Tensile Iron Rods", unit: "Tons", plannedToday: 5, usedToday: 4, boqTotal: 290, boqUsed: 265 },
-      { id: "blocks", name: "6-Inch Solid Sandcrete Blocks", unit: "Units", plannedToday: 600, usedToday: 520, boqTotal: 45000, boqUsed: 39000 },
-      { id: "pipes", name: "DN300 Ductile Iron Plant Piping", unit: "Lengths (6m)", plannedToday: 15, usedToday: 12, boqTotal: 850, boqUsed: 740 }
-    ]
-  },
-  {
-    id: "TND-06",
-    category: "Drainage",
-    title: "Odaw Basin Reinforced Concrete Storm Drain Expansion",
-    location: "Circle–Kaneshie, Greater Accra",
-    client: "Ministry of Works & Housing (GARID)",
-    contractorClass: "D1K1 / A1B1",
-    budget: "GHS 142,000,000",
-    deadline: "25 Feb 2027",
-    scope: "4.2km U-shaped reinforced concrete storm channel widening, silt traps, and box culvert replacements.",
-    documents: [
-      { name: "GARID Flood Control Tender Document", size: "3.5 MB PDF" },
-      { name: "Channel Hydraulic & Retaining Wall Plans", size: "7.8 MB PDF" },
-      { name: "Drainage Civil Works BOQ", size: "1.2 MB XLSX" }
-    ],
-    materials: [
-      { id: "cement", name: "42.5R OPC Cement (50kg)", unit: "Bags", plannedToday: 280, usedToday: 250, boqTotal: 19500, boqUsed: 18900 },
-      { id: "steel", name: "16mm High-Tensile Iron Rods", unit: "Tons", plannedToday: 6, usedToday: 5, boqTotal: 380, boqUsed: 372 },
-      { id: "chippings", name: "20mm Granite Chippings", unit: "Trips (20m³)", plannedToday: 7, usedToday: 6, boqTotal: 410, boqUsed: 395 },
-      { id: "timber", name: "Heavy Shuttering Boards", unit: "Boards", plannedToday: 95, usedToday: 80, boqTotal: 5000, boqUsed: 4650 }
-    ]
-  },
-  {
-    id: "TND-07",
-    category: "Water Pipes",
-    title: "Tamale–Yendi 45km HDPE & Ductile Iron Transmission Main",
-    location: "Tamale–Yendi Corridor, Northern Region",
-    client: "Ghana Water Limited (GWL)",
-    contractorClass: "A2B2 / D2K2",
-    budget: "GHS 96,400,000",
-    deadline: "30 Mar 2027",
-    scope: "Trench excavation, sand bedding, laying of DN400 ductile iron and HDPE pipes, thrust blocks, and air valve chambers.",
-    documents: [
-      { name: "Pipeline Transmission Tender Document", size: "2.7 MB PDF" },
-      { name: "45km Route Profile & Valve Chamber Plans", size: "8.9 MB PDF" },
-      { name: "Pipeline & Thrust Block BOQ", size: "1.0 MB XLSX" }
-    ],
-    materials: [
-      { id: "pipes", name: "DN400 PN16 HDPE / Ductile Pipes", unit: "Lengths (6m)", plannedToday: 60, usedToday: 52, boqTotal: 7500, boqUsed: 6800 },
-      { id: "cement", name: "42.5R Cement (Thrust Blocks)", unit: "Bags", plannedToday: 90, usedToday: 75, boqTotal: 6200, boqUsed: 5400 },
-      { id: "sand", name: "Fine Pipe Bedding Sand", unit: "Trips (20m³)", plannedToday: 8, usedToday: 7, boqTotal: 340, boqUsed: 310 }
-    ]
-  }
-];
-
-// ==========================================
-// 2. 10-REGION VERIFIED DEPOT PRICES
-// ==========================================
-const tenRegionDepotData = {
-  "Greater Accra": {
-    depot: "Tema Harbour & Spintex Verified Depots",
-    cement: 108.0, steel: 11450, chippings: 4200, sand: 3100, blocks: 11.5, timber: 85.0, wire: 340
-  },
-  "Ashanti": {
-    depot: "Kaase Industrial & Buoho Quarry Depots",
-    cement: 112.0, steel: 11680, chippings: 3950, sand: 2950, blocks: 11.0, timber: 78.0, wire: 350
-  },
-  "Western": {
-    depot: "Takoradi Harbour & Sekondi Depots",
-    cement: 106.0, steel: 11520, chippings: 4100, sand: 3000, blocks: 11.2, timber: 80.0, wire: 345
-  },
-  "Central": {
-    depot: "Cape Coast & Winneba Verified Depots",
-    cement: 110.0, steel: 11600, chippings: 4150, sand: 2900, blocks: 11.0, timber: 82.0, wire: 348
-  },
-  "Eastern": {
-    depot: "Koforidua & Nsawam Highway Depots",
-    cement: 110.5, steel: 11580, chippings: 4050, sand: 2850, blocks: 10.8, timber: 76.0, wire: 345
-  },
-  "Northern": {
-    depot: "Tamale Industrial & Pwalugu Depots",
-    cement: 121.0, steel: 12150, chippings: 4450, sand: 3200, blocks: 12.0, timber: 95.0, wire: 375
-  },
-  "Volta": {
-    depot: "Ho & Aflao Corridor Verified Depots",
-    cement: 111.5, steel: 11700, chippings: 4250, sand: 2950, blocks: 11.2, timber: 84.0, wire: 352
-  },
-  "Bono": {
-    depot: "Sunyani & Techiman Verified Depots",
-    cement: 115.0, steel: 11850, chippings: 4100, sand: 3000, blocks: 11.4, timber: 75.0, wire: 360
-  },
-  "Upper East": {
-    depot: "Bolgatanga & Navrongo Depots",
-    cement: 124.0, steel: 12350, chippings: 4550, sand: 3300, blocks: 12.5, timber: 98.0, wire: 385
-  },
-  "Upper West": {
-    depot: "Wa Municipal Verified Depots",
-    cement: 125.5, steel: 12450, chippings: 4650, sand: 3350, blocks: 12.8, timber: 100.0, wire: 390
-  }
-};
-
-const materialCatalog = [
-  { id: "cement", name: "42.5R OPC Cement (Ghacem / CIMAF / Dzata)", unit: "50kg Bag", defaultQty: 500 },
-  { id: "steel", name: "16mm High-Tensile Reinforcement Iron Rods", unit: "Ton", defaultQty: 5 },
-  { id: "chippings", name: "20mm Washed Granite Chippings", unit: "20m³ Trip", defaultQty: 4 },
-  { id: "sand", name: "Washed Sharp / River Sand", unit: "20m³ Trip", defaultQty: 4 },
-  { id: "blocks", name: "6-Inch Solid Sandcrete Blocks", unit: "Unit", defaultQty: 2000 },
-  { id: "timber", name: "Wawa Formwork Boards (1\" x 12\" x 14ft)", unit: "Board", defaultQty: 100 },
-  { id: "wire", name: "16-Gauge Annealed Binding Wire", unit: "25kg Roll", defaultQty: 15 }
-];
-
-// ==========================================
-// 3. APPLICATION STATE
-// ==========================================
-let currentRegion = "Greater Accra";
-let budgetQuantities = { cement: 500, steel: 5, chippings: 4, sand: 4, blocks: 2000, timber: 100, wire: 15 };
-
-let escrowLineItems = [
-  { name: "42.5R OPC Cement (50kg Bag)", price: 108, ordered: 500, delivered: 480 },
-  { name: "16mm High-Tensile Iron Rods (Ton)", price: 11450, ordered: 4, delivered: 4 }
-];
-
-let activeTender = tendersData[0];
-let activeSiteMaterials = JSON.parse(JSON.stringify(activeTender.materials));
-let selectedModalTender = null;
-
-// ==========================================
-// 4. INITIALIZATION
-// ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-  setupMobileMenu();
-  renderTenders("all");
-  setupTenderFilters();
-  setupModal();
+  // =========================================================
+  // 0. MOBILE MENU & TOAST HELPER
+  // =========================================================
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const toastBox = document.getElementById("toastBox");
 
-  renderDepotTable();
-  setupRegionSelector();
-
-  renderEscrowItems();
-  setupEscrowSection();
-
-  loadProjectIntoSiteTracker(tendersData[0]);
-  setupSiteTrackerForms();
-});
-
-function setupMobileMenu() {
-  const toggle = document.getElementById("menuToggle");
-  const nav = document.getElementById("navLinks");
-  toggle.addEventListener("click", () => nav.classList.toggle("open"));
-}
-
-function showToast(message) {
-  const toast = document.getElementById("toastBox");
-  toast.textContent = message;
-  toast.classList.remove("hidden");
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => toast.classList.add("hidden"), 4500);
-}
-
-function formatGHS(amount) {
-  return "GHS " + Number(amount).toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-// ==========================================
-// 5. TENDER SHOWCASE & DOCUMENT VAULT
-// ==========================================
-function renderTenders(category) {
-  const grid = document.getElementById("tenderGrid");
-  const filtered = category === "all"
-    ? tendersData
-    : tendersData.filter(t => t.category === category);
-
-  grid.innerHTML = filtered.map(tender => `
-    <article class="tender-card">
-      <div>
-        <div class="tender-top">
-          <span class="sector-pill">${tender.category}</span>
-          <span class="class-pill">Class ${tender.contractorClass}</span>
-        </div>
-        <h3>${tender.title}</h3>
-        <p class="tender-meta">📍 ${tender.location}<br>🏛️ ${tender.client}</p>
-        <div class="tender-docs-preview">
-          ${tender.documents.map(doc => `<span class="doc-tag">📄 ${doc.name.split("(")[0].trim()}</span>`).join("")}
-        </div>
-        <div class="tender-value">${tender.budget}</div>
-      </div>
-      <div class="tender-actions">
-        <button class="btn btn-secondary" onclick="openTenderModal('${tender.id}')">Docs &amp; Scope (${tender.documents.length})</button>
-        <button class="btn btn-primary" onclick="selectTenderForTracker('${tender.id}')">Track Site Usage</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function setupTenderFilters() {
-  const buttons = document.querySelectorAll("#tenderFilters .filter-btn");
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTenders(btn.dataset.category);
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
     });
-  });
-}
 
-function openTenderModal(tenderId) {
-  const tender = tendersData.find(t => t.id === tenderId);
-  if (!tender) return;
-  selectedModalTender = tender;
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+  }
 
-  document.getElementById("modalCategory").textContent = `${tender.category.toUpperCase()} TENDER • ${tender.id}`;
-  document.getElementById("modalTitle").textContent = tender.title;
-  document.getElementById("modalLocation").textContent = `${tender.location} — Client: ${tender.client}`;
-  document.getElementById("modalSpecs").innerHTML = `
-    <div><strong>Estimated Value:</strong><br>${tender.budget}</div>
-    <div><strong>Required Class:</strong><br>${tender.contractorClass}</div>
-    <div><strong>Bid Closing Date:</strong><br>${tender.deadline}</div>
-    <div><strong>Tracked Site Materials:</strong><br>${tender.materials.length} Active Resources</div>
-  `;
-  document.getElementById("modalScope").textContent = tender.scope;
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toastBox) return;
+    toastBox.textContent = message;
+    toastBox.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastBox.classList.add("hidden");
+    }, 3500);
+  }
 
-  document.getElementById("modalDocList").innerHTML = tender.documents.map(doc => `
-    <div class="doc-row">
-      <div>
-        <strong>📄 ${doc.name}</strong>
-        <span class="muted" style="margin-left:8px;">(${doc.size})</span>
-      </div>
-      <button class="btn btn-secondary btn-sm" onclick="showToast('BuildGh Vault: Previewing ${doc.name}...')">View Doc</button>
-    </div>
-  `).join("");
-
-  document.getElementById("tenderModal").classList.remove("hidden");
-}
-
-function setupModal() {
-  const modal = document.getElementById("tenderModal");
-  document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-  document.getElementById("modalBackdrop").addEventListener("click", () => modal.classList.add("hidden"));
-  document.getElementById("modalLoadBoqBtn").addEventListener("click", () => {
-    if (selectedModalTender) {
-      selectTenderForTracker(selectedModalTender.id);
-      modal.classList.add("hidden");
+  // =========================================================
+  // 1. TENDER SHOWCASE (7 SECTORS) & DOCUMENT VAULT MODAL
+  // =========================================================
+  const tendersData = [
+    {
+      id: "TND-HSG-01",
+      category: "Housing",
+      agencyType: "Government Agency",
+      issuer: "Ministry of Works & Housing / State Housing Co.",
+      title: "Construction of 160-Unit Affordable Apartment Blocks",
+      location: "Tema Community 22, Greater Accra",
+      budget: "GHS 28,500,000",
+      deadline: "18 Jan 2027 • 14:00 GMT",
+      classReq: "D1K1 / D2K2",
+      scope:
+        "Substructure and superstructure reinforced concrete works, sandcrete blockwork, roofing, MEP installations, paved internal access roads, and perimeter walling.",
+      docs: [
+        { name: "Standard Tender Document (STD_HSG_01.pdf)", size: "2.4 MB" },
+        { name: "Architectural & Structural Drawings (DWG_Pack.zip)", size: "14.8 MB" },
+        { name: "Priced & Unpriced BOQ Schedule (BOQ_HSG_01.xlsx)", size: "840 KB" },
+        { name: "Mandatory Pre-Tender Site Visit Certificate", size: "310 KB" }
+      ],
+      boq: [
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 120, usedToday: 85, boqTotal: 4500, cumUsed: 1850 },
+        { name: "16mm High-Tensile Rebar", unit: "tons", plannedToday: 4, usedToday: 3, boqTotal: 140, cumUsed: 62 },
+        { name: "6\" Solid Sandcrete Blocks", unit: "blocks", plannedToday: 650, usedToday: 520, boqTotal: 28000, cumUsed: 11400 },
+        { name: "20mm Granite Chippings", unit: "trips", plannedToday: 3, usedToday: 2, boqTotal: 110, cumUsed: 48 }
+      ]
+    },
+    {
+      id: "TND-RDS-02",
+      category: "Roads",
+      agencyType: "Government Agency",
+      issuer: "Department of Feeder Roads / Ghana Highway Authority",
+      title: "Asphaltic Concrete Upgrading of 22 km Corridor",
+      location: "Mankessim – Abura Dunkwa Axis, Central Region",
+      budget: "GHS 44,200,000",
+      deadline: "25 Jan 2027 • 11:00 GMT",
+      classReq: "A1B1 / A2B2",
+      scope:
+        "Earthworks, sub-base and crushed rock base stabilization, prime and tack coats, 50mm asphaltic concrete wearing course, kerbs, and thermoplastic road markings.",
+      docs: [
+        { name: "Highway Works Tender Dossier (STD_RDS_02.pdf)", size: "3.1 MB" },
+        { name: "Alignment Profile & Cross-Sections (CAD_RDS.pdf)", size: "11.2 MB" },
+        { name: "Bill of Quantities — Earthworks & Surfacing", size: "920 KB" }
+      ],
+      boq: [
+        { name: "Crushed Granite Base Aggregate", unit: "trips", plannedToday: 18, usedToday: 15, boqTotal: 650, cumUsed: 290 },
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 90, usedToday: 70, boqTotal: 3200, cumUsed: 1400 },
+        { name: "Bitumen Emulsion (MC-30 / K1-60)", unit: "drums", plannedToday: 12, usedToday: 10, boqTotal: 420, cumUsed: 195 },
+        { name: "12mm High-Tensile Steel", unit: "tons", plannedToday: 2, usedToday: 2, boqTotal: 75, cumUsed: 34 }
+      ]
+    },
+    {
+      id: "TND-BRG-03",
+      category: "Bridges",
+      agencyType: "Government Agency",
+      issuer: "Ministry of Roads & Highways (Bridges Directorate)",
+      title: "3-Span Reinforced Concrete Box-Girder River Bridge",
+      location: "Pra River Crossing, Western / Central Border",
+      budget: "GHS 36,800,000",
+      deadline: "02 Feb 2027 • 15:00 GMT",
+      classReq: "A1B1 (Bridge Specialist)",
+      scope:
+        "Bored cast-in-situ concrete piles, pile caps, pier columns, post-tensioned box-girder deck, elastomeric bearings, expansion joints, and riprap abutment protection.",
+      docs: [
+        { name: "Bridge Engineering Tender Document (STD_BRG_03.pdf)", size: "4.0 MB" },
+        { name: "Geotechnical Borehole & River Scour Report", size: "6.5 MB" },
+        { name: "Structural Reinforcement & Bar Bending Schedule", size: "5.3 MB" }
+      ],
+      boq: [
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 200, usedToday: 185, boqTotal: 7800, cumUsed: 3100 },
+        { name: "16mm High-Tensile Rebar", unit: "tons", plannedToday: 8, usedToday: 7, boqTotal: 310, cumUsed: 142 },
+        { name: "20mm Granite Chippings", unit: "trips", plannedToday: 6, usedToday: 5, boqTotal: 240, cumUsed: 108 },
+        { name: "Wawa Formwork Boards", unit: "boards", plannedToday: 80, usedToday: 65, boqTotal: 2200, cumUsed: 980 }
+      ]
+    },
+    {
+      id: "TND-DAM-04",
+      category: "Dams",
+      agencyType: "Government Agency",
+      issuer: "Volta River Authority / Ghana Irrigation Dev. Authority",
+      title: "Akosombo Spillway & Embankment Reinforcement",
+      location: "Akosombo & Asutsuare Basin, Eastern Region",
+      budget: "GHS 62,400,000",
+      deadline: "10 Feb 2027 • 12:00 GMT",
+      classReq: "Heavy Civil / Dam Class",
+      scope:
+        "Grouting curtain rehabilitation, concrete spillway apron resurfacing, riprap upstream slope armoring, piezometer instrumentation, and crest drainage upgrades.",
+      docs: [
+        { name: "Hydraulic & Dam Civil Works STD (STD_DAM_04.pdf)", size: "3.8 MB" },
+        { name: "Hydrological & Spillway Drawings (DWG_DAM.pdf)", size: "18.1 MB" },
+        { name: "Dam Safety & Environmental Management Plan", size: "2.9 MB" }
+      ],
+      boq: [
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 120, usedToday: 95, boqTotal: 6000, cumUsed: 2450 },
+        { name: "16mm High-Tensile Rebar", unit: "tons", plannedToday: 5, usedToday: 4, boqTotal: 210, cumUsed: 88 },
+        { name: "20mm Granite Chippings", unit: "trips", plannedToday: 5, usedToday: 4, boqTotal: 190, cumUsed: 82 },
+        { name: "Wawa Formwork Boards", unit: "boards", plannedToday: 60, usedToday: 45, boqTotal: 1600, cumUsed: 710 }
+      ]
+    },
+    {
+      id: "TND-PLT-05",
+      category: "Plants",
+      agencyType: "Private Agency",
+      issuer: "Meridian Agro-Industrial & Power Consortium Ltd.",
+      title: "Heavy Equipment Foundations & Utility Bay Civil Works",
+      location: "Takoradi Industrial Enclave, Western Region",
+      budget: "GHS 19,750,000",
+      deadline: "21 Jan 2027 • 16:00 GMT",
+      classReq: "D1K1 / Industrial EPC",
+      scope:
+        "Vibration-isolated reinforced concrete turbine and crusher bases, bunded fuel tank slabs, structural steel anchor bolts, and heavy-duty rigid concrete plant aprons.",
+      docs: [
+        { name: "Private RFP & Commercial Terms (RFP_PLT_05.pdf)", size: "1.9 MB" },
+        { name: "Machine Foundation Anchor Bolt Layouts", size: "7.4 MB" },
+        { name: "HSE & Industrial Permit-to-Work Manual", size: "1.5 MB" }
+      ],
+      boq: [
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 150, usedToday: 130, boqTotal: 4200, cumUsed: 1920 },
+        { name: "16mm High-Tensile Rebar", unit: "tons", plannedToday: 6, usedToday: 6, boqTotal: 175, cumUsed: 79 },
+        { name: "20mm Granite Chippings", unit: "trips", plannedToday: 4, usedToday: 3, boqTotal: 130, cumUsed: 61 },
+        { name: "Wawa Formwork Boards", unit: "boards", plannedToday: 50, usedToday: 40, boqTotal: 1400, cumUsed: 640 }
+      ]
+    },
+    {
+      id: "TND-DRN-06",
+      category: "Drainage",
+      agencyType: "Government Agency",
+      issuer: "Greater Accra Resilient & Integrated Dev. Project",
+      title: "Reinforced Concrete Storm U-Drains & Box Culverts",
+      location: "Odaw Basin / Kaneshie – Alajo Corridor, Accra",
+      budget: "GHS 24,900,000",
+      deadline: "29 Jan 2027 • 10:00 GMT",
+      classReq: "D2K2 / A2B2",
+      scope:
+        "Excavation, blinding, cast-in-situ reinforced concrete rectangular storm channels, twin-cell road crossing box culverts, silt traps, and precast cover slabs.",
+      docs: [
+        { name: "Storm Drainage Works STD (STD_DRN_06.pdf)", size: "2.7 MB" },
+        { name: "Invert Level Profiles & Culvert Details", size: "9.1 MB" },
+        { name: "Traffic Diversion & Utility Relocation Plan", size: "1.8 MB" }
+      ],
+      boq: [
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 140, usedToday: 110, boqTotal: 5100, cumUsed: 2200 },
+        { name: "16mm High-Tensile Rebar", unit: "tons", plannedToday: 5, usedToday: 4, boqTotal: 165, cumUsed: 74 },
+        { name: "20mm Granite Chippings", unit: "trips", plannedToday: 4, usedToday: 4, boqTotal: 155, cumUsed: 69 },
+        { name: "Wawa Formwork Boards", unit: "boards", plannedToday: 70, usedToday: 55, boqTotal: 1900, cumUsed: 830 }
+      ]
+    },
+    {
+      id: "TND-WTR-07",
+      category: "Water Pipes",
+      agencyType: "Private Agency",
+      issuer: "AquaGrid Utilities & Ghana Water Joint Concession",
+      title: "14 km DN400 HDPE & Ductile Iron Transmission Main",
+      location: "Kpong – Dodowa Booster Line, Eastern / Accra",
+      budget: "GHS 21,300,000",
+      deadline: "05 Feb 2027 • 15:00 GMT",
+      classReq: "Civil / Water Pipeline",
+      scope:
+        "Trench excavation, imported granular pipe bedding, butt-fusion welding of DN400 PN16 HDPE and ductile iron pipes, air/washout valve chambers, and hydrostatic pressure testing.",
+      docs: [
+        { name: "Pipeline Supply & Laying Tender (STD_WTR_07.pdf)", size: "2.2 MB" },
+        { name: "Route Strip Maps & Valve Chamber Drawings", size: "8.6 MB" },
+        { name: "Hydrostatic Pressure Testing Protocol", size: "620 KB" }
+      ],
+      boq: [
+        { name: "DN400 PN16 HDPE Pipe (12m lengths)", unit: "lengths", plannedToday: 25, usedToday: 22, boqTotal: 1180, cumUsed: 540 },
+        { name: "42.5R Portland Cement (50kg)", unit: "bags", plannedToday: 45, usedToday: 38, boqTotal: 1500, cumUsed: 670 },
+        { name: "6\" Solid Sandcrete Blocks", unit: "blocks", plannedToday: 300, usedToday: 240, boqTotal: 9500, cumUsed: 4100 },
+        { name: "Granular Pipe Bedding Sand", unit: "trips", plannedToday: 5, usedToday: 4, boqTotal: 180, cumUsed: 84 }
+      ]
     }
-  });
-}
+  ];
 
-function selectTenderForTracker(tenderId) {
-  const tender = tendersData.find(t => t.id === tenderId);
-  if (!tender) return;
-  loadProjectIntoSiteTracker(tender);
-  document.getElementById("site-tracker").scrollIntoView({ behavior: "smooth" });
-  showToast(`BuildGh: Loaded "${tender.title}" into Daily Site Tracker.`);
-}
+  const tenderGrid = document.getElementById("tenderGrid");
+  const tenderFilters = document.getElementById("tenderFilters");
+  const tenderModal = document.getElementById("tenderModal");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const modalCategory = document.getElementById("modalCategory");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalLocation = document.getElementById("modalLocation");
+  const modalSpecs = document.getElementById("modalSpecs");
+  const modalScope = document.getElementById("modalScope");
+  const modalDocList = document.getElementById("modalDocList");
+  const modalLoadBoqBtn = document.getElementById("modalLoadBoqBtn");
 
-// ==========================================
-// 6. 10-REGION VERIFIED DEPOT PRICE INDEX
-// ==========================================
-function setupRegionSelector() {
-  document.getElementById("regionSelect").addEventListener("change", (e) => {
-    currentRegion = e.target.value;
-    document.getElementById("selectedRegionLabel").textContent = `${currentRegion} Region`;
-    renderDepotTable();
-  });
-}
+  let selectedTender = tendersData[3]; // Default: Akosombo Dam
 
-function renderDepotTable() {
-  const regionInfo = tenRegionDepotData[currentRegion];
-  const tbody = document.getElementById("depotTableBody");
-  let grandTotal = 0;
+  function renderTenders(categoryFilter = "all") {
+    if (!tenderGrid) return;
+    const filtered =
+      categoryFilter === "all"
+        ? tendersData
+        : tendersData.filter((item) => item.category === categoryFilter);
 
-  tbody.innerHTML = materialCatalog.map(item => {
-    const unitPrice = regionInfo[item.id];
-    const qty = budgetQuantities[item.id] ?? item.defaultQty;
-    const subtotal = unitPrice * qty;
-    grandTotal += subtotal;
+    tenderGrid.innerHTML = filtered
+      .map(
+        (t) => `
+        <article class="tender-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge-live">${t.category.toUpperCase()}</span>
+            <span style="font-size:0.78rem;color:#6ee7b7;font-weight:600;">${t.agencyType}</span>
+          </div>
+          <h3 style="font-size:1.12rem;line-height:1.35;">${t.title}</h3>
+          <p class="muted" style="font-size:0.84rem;"><strong>Ref:</strong> ${t.id} • ${t.location}</p>
+          <p class="muted" style="font-size:0.86rem;"><strong>Est. Value:</strong> ${t.budget}</p>
+          <p class="muted" style="font-size:0.84rem;flex-grow:1;"><strong>Deadline:</strong> ${t.deadline}</p>
+          <button type="button" class="btn btn-primary full-width open-tender-btn" data-id="${t.id}">
+            Inspect Tender &amp; Documents (${t.docs.length})
+          </button>
+        </article>
+      `
+      )
+      .join("");
 
-    return `
-      <tr>
-        <td><strong>${item.name}</strong></td>
-        <td>${regionInfo.depot}</td>
-        <td>${item.unit}</td>
-        <td><strong>${formatGHS(unitPrice)}</strong></td>
-        <td>
-          <input type="number" class="qty-input" min="0" value="${qty}"
-            onchange="updateBudgetQty('${item.id}', this.value)" />
-        </td>
-        <td><strong>${formatGHS(subtotal)}</strong></td>
-      </tr>
+    tenderGrid.querySelectorAll(".open-tender-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = tendersData.find((item) => item.id === btn.dataset.id);
+        if (found) openTenderModal(found);
+      });
+    });
+  }
+
+  function openTenderModal(tender) {
+    selectedTender = tender;
+    if (!tenderModal) return;
+
+    modalCategory.textContent = `${tender.category.toUpperCase()} • ${tender.agencyType.toUpperCase()}`;
+    modalTitle.textContent = tender.title;
+    modalLocation.textContent = `${tender.issuer} — ${tender.location}`;
+    modalSpecs.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.6rem;background:rgba(15,23,42,0.75);padding:0.8rem;border-radius:10px;border:1px solid rgba(148,163,184,0.25);font-size:0.85rem;">
+        <div><span class="muted">Tender Ref:</span><br><strong>${tender.id}</strong></div>
+        <div><span class="muted">Estimated Budget:</span><br><strong style="color:#6ee7b7;">${tender.budget}</strong></div>
+        <div><span class="muted">Contractor Class:</span><br><strong>${tender.classReq}</strong></div>
+        <div><span class="muted">Closing Date:</span><br><strong style="color:#fcd34d;">${tender.deadline}</strong></div>
+      </div>
     `;
-  }).join("");
+    modalScope.textContent = tender.scope;
 
-  document.getElementById("budgetGrandTotal").textContent = formatGHS(grandTotal);
-}
+    modalDocList.innerHTML = tender.docs
+      .map(
+        (doc) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.55rem 0.75rem;margin-top:0.45rem;background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.22);border-radius:8px;font-size:0.85rem;">
+          <span>📄 ${doc.name} <small class="muted">(${doc.size})</small></span>
+          <button type="button" class="btn btn-secondary btn-sm download-doc-btn" data-doc="${doc.name}">Download</button>
+        </div>
+      `
+      )
+      .join("");
 
-function updateBudgetQty(id, value) {
-  budgetQuantities[id] = Math.max(0, Number(value));
-  renderDepotTable();
-}
+    modalDocList.querySelectorAll(".download-doc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showToast(`Downloading ${btn.dataset.doc}...`);
+      });
+    });
 
-// ==========================================
-// 7. DEDICATED ESCROW & DELIVERY VERIFICATION
-// ==========================================
-function renderEscrowItems() {
-  const tbody = document.getElementById("escrowItemsBody");
-  tbody.innerHTML = escrowLineItems.map((item, idx) => `
-    <tr>
-      <td><input type="text" value="${item.name}" onchange="updateEscrowField(${idx}, 'name', this.value)" required /></td>
-      <td><input type="number" class="qty-input" value="${item.price}" min="0" step="0.01" onchange="updateEscrowField(${idx}, 'price', this.value)" required /></td>
-      <td><input type="number" class="qty-input" value="${item.ordered}" min="1" onchange="updateEscrowField(${idx}, 'ordered', this.value)" required /></td>
-      <td><input type="number" class="qty-input" value="${item.delivered}" min="0" onchange="updateEscrowField(${idx}, 'delivered', this.value)" required /></td>
-      <td>
-        ${escrowLineItems.length > 1
-          ? `<button type="button" class="btn btn-sm" style="background:#fee2e2;color:#b91c1c;" onclick="removeEscrowItem(${idx})">✕</button>`
-          : ""}
-      </td>
-    </tr>
-  `).join("");
-}
+    tenderModal.classList.remove("hidden");
+  }
 
-function updateEscrowField(index, field, value) {
-  escrowLineItems[index][field] = field === "name" ? value : Number(value);
-}
+  function closeTenderModal() {
+    if (tenderModal) tenderModal.classList.add("hidden");
+  }
 
-function removeEscrowItem(index) {
-  escrowLineItems.splice(index, 1);
-  renderEscrowItems();
-}
+  if (tenderFilters) {
+    tenderFilters.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tenderFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTenders(btn.dataset.category);
+      });
+    });
+  }
 
-function setupEscrowSection() {
-  document.getElementById("addEscrowItemBtn").addEventListener("click", () => {
-    escrowLineItems.push({ name: "20mm Granite Chippings (Trip)", price: 4200, ordered: 2, delivered: 2 });
-    renderEscrowItems();
+  if (closeModalBtn) closeModalBtn.addEventListener("click", closeTenderModal);
+  if (modalBackdrop) modalBackdrop.addEventListener("click", closeTenderModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeTenderModal();
   });
 
-  document.getElementById("escrowForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const depot = document.getElementById("escrowDepotInput").value.trim();
-    const invoiceNo = document.getElementById("escrowInvoiceNo").value.trim();
-    const orderDate = document.getElementById("escrowOrderDate").value;
-    const deliveryDate = document.getElementById("escrowDeliveryDate").value;
-    const fileInput = document.getElementById("escrowInvoiceFile");
-    const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : "Digital_Invoice_Attached.pdf";
+  if (modalLoadBoqBtn) {
+    modalLoadBoqBtn.addEventListener("click", () => {
+      loadProjectIntoSiteTracker(selectedTender);
+      closeTenderModal();
+      const trackerSection = document.getElementById("site-tracker");
+      if (trackerSection) trackerSection.scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
-    let totalOrderedValue = 0;
-    let totalDeliveredValue = 0;
-    let shortages = [];
+  renderTenders("all");
 
-    escrowLineItems.forEach(item => {
-      totalOrderedValue += item.ordered * item.price;
-      totalDeliveredValue += item.delivered * item.price;
-      if (item.delivered < item.ordered) {
-        const diff = item.ordered - item.delivered;
-        shortages.push(`${item.name}: Ordered ${item.ordered}, Delivered ${item.delivered} (Short by ${diff})`);
+  // =========================================================
+  // 2. 10-REGION VERIFIED DEPOT PRICE INDEX
+  // =========================================================
+  const regionalMultipliers = {
+    "Greater Accra": { mult: 1.0, hub: "Tema / Spintex Verified Depot" },
+    Ashanti: { mult: 1.04, hub: "Kumasi Kaase / Buoho Depot" },
+    Western: { mult: 1.03, hub: "Takoradi Harbour Industrial Depot" },
+    Central: { mult: 1.02, hub: "Cape Coast / Mankessim Depot" },
+    Eastern: { mult: 1.02, hub: "Koforidua / Akosombo Depot" },
+    Northern: { mult: 1.14, hub: "Tamale Industrial Area Depot" },
+    Volta: { mult: 1.05, hub: "Ho / Aflao Corridor Depot" },
+    Bono: { mult: 1.08, hub: "Sunyani Ring Road Depot" },
+    "Upper East": { mult: 1.18, hub: "Bolgatanga Central Depot" },
+    "Upper West": { mult: 1.2, hub: "Wa Regional Supply Depot" }
+  };
+
+  const baseMaterials = [
+    { spec: "42.5R Portland Cement (Ghacem / Diamond)", unit: "50kg Bag", basePrice: 108.0, defaultQty: 200 },
+    { spec: "16mm High-Tensile Reinforcement Steel", unit: "Ton", basePrice: 11450.0, defaultQty: 5 },
+    { spec: "20mm Crushed Granite Quarry Chippings", unit: "20m³ Trip", basePrice: 4200.0, defaultQty: 3 },
+    { spec: "6\" Solid Vibrated Sandcrete Blocks", unit: "Unit", basePrice: 11.5, defaultQty: 1000 },
+    { spec: "Wawa Formwork Timber Boards (1\" × 12\" × 14ft)", unit: "Board", basePrice: 85.0, defaultQty: 120 },
+    { spec: "Washed Concrete River Sand", unit: "20m³ Trip", basePrice: 3100.0, defaultQty: 2 }
+  ];
+
+  const regionSelect = document.getElementById("regionSelect");
+  const selectedRegionLabel = document.getElementById("selectedRegionLabel");
+  const depotTableBody = document.getElementById("depotTableBody");
+  const budgetGrandTotal = document.getElementById("budgetGrandTotal");
+
+  function formatGHS(amount) {
+    return (
+      "GHS " +
+      Number(amount).toLocaleString("en-GH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    );
+  }
+
+  function renderDepotPrices(regionName) {
+    if (!depotTableBody) return;
+    const regionInfo = regionalMultipliers[regionName] || regionalMultipliers["Greater Accra"];
+    if (selectedRegionLabel) selectedRegionLabel.textContent = `${regionName} Region`;
+
+    depotTableBody.innerHTML = baseMaterials
+      .map((mat, idx) => {
+        const unitPrice = Number((mat.basePrice * regionInfo.mult).toFixed(2));
+        const rowTotal = unitPrice * mat.defaultQty;
+        return `
+          <tr>
+            <td><strong>${mat.spec}</strong></td>
+            <td>${regionInfo.hub}</td>
+            <td>${mat.unit}</td>
+            <td><strong>${formatGHS(unitPrice)}</strong></td>
+            <td style="width:115px;">
+              <input type="number" class="budget-qty-input" data-price="${unitPrice}" data-idx="${idx}" min="0" value="${mat.defaultQty}" />
+            </td>
+            <td class="row-est-cost" id="rowCost-${idx}"><strong>${formatGHS(rowTotal)}</strong></td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    depotTableBody.querySelectorAll(".budget-qty-input").forEach((input) => {
+      input.addEventListener("input", recalculateBudget);
+    });
+
+    recalculateBudget();
+  }
+
+  function recalculateBudget() {
+    let grandTotal = 0;
+    document.querySelectorAll(".budget-qty-input").forEach((input) => {
+      const qty = Math.max(0, Number(input.value) || 0);
+      const price = Number(input.dataset.price) || 0;
+      const subtotal = qty * price;
+      grandTotal += subtotal;
+
+      const cell = document.getElementById(`rowCost-${input.dataset.idx}`);
+      if (cell) cell.innerHTML = `<strong>${formatGHS(subtotal)}</strong>`;
+    });
+
+    if (budgetGrandTotal) budgetGrandTotal.textContent = formatGHS(grandTotal);
+  }
+
+  if (regionSelect) {
+    regionSelect.addEventListener("change", () => {
+      renderDepotPrices(regionSelect.value);
+    });
+    renderDepotPrices(regionSelect.value);
+  }
+
+  // =========================================================
+  // 3. ESCROW & DELIVERY RECONCILIATION ENGINE
+  // =========================================================
+  const escrowItemsBody = document.getElementById("escrowItemsBody");
+  const addEscrowItemBtn = document.getElementById("addEscrowItemBtn");
+  const escrowForm = document.getElementById("escrowForm");
+  const escrowVerdictBox = document.getElementById("escrowVerdictBox");
+  const escrowHistoryList = document.getElementById("escrowHistoryList");
+
+  const initialEscrowItems = [
+    { name: "42.5R Cement (50kg)", price: 108, ordered: 500, delivered: 500 },
+    { name: "16mm High-Tensile Steel (ton)", price: 11450, ordered: 3, delivered: 3 },
+    { name: "20mm Quarry Chippings (trip)", price: 4200, ordered: 2, delivered: 2 },
+    { name: "Wawa Formwork Boards", price: 85, ordered: 28, delivered: 28 }
+  ];
+
+  function addEscrowRow(item = { name: "6\" Sandcrete Blocks", price: 11.5, ordered: 100, delivered: 100 }) {
+    if (!escrowItemsBody) return;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="text" class="esc-name" value="${item.name}" required /></td>
+      <td style="width:105px;"><input type="number" class="esc-price" value="${item.price}" min="0" step="0.01" required /></td>
+      <td style="width:90px;"><input type="number" class="esc-ord" value="${item.ordered}" min="0" required /></td>
+      <td style="width:95px;"><input type="number" class="esc-del" value="${item.delivered}" min="0" required /></td>
+      <td><button type="button" class="btn btn-outline btn-sm remove-esc-row" title="Remove">✕</button></td>
+    `;
+    tr.querySelector(".remove-esc-row").addEventListener("click", () => tr.remove());
+    escrowItemsBody.appendChild(tr);
+  }
+
+  if (escrowItemsBody) {
+    initialEscrowItems.forEach((item) => addEscrowRow(item));
+  }
+
+  if (addEscrowItemBtn) {
+    addEscrowItemBtn.addEventListener("click", () => addEscrowRow());
+  }
+
+  if (escrowForm && escrowVerdictBox) {
+    escrowForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const depotName = document.getElementById("escrowDepotInput").value.trim();
+      const invoiceNo = document.getElementById("escrowInvoiceNo").value.trim();
+      const orderDate = document.getElementById("escrowOrderDate").value;
+      const deliveryDate = document.getElementById("escrowDeliveryDate").value;
+      const invoiceAmount = Number(document.getElementById("escrowInvoiceAmount").value) || 0;
+
+      let orderedTotalValue = 0;
+      let deliveredTotalValue = 0;
+      let discrepancies = [];
+
+      escrowItemsBody.querySelectorAll("tr").forEach((row) => {
+        const name = row.querySelector(".esc-name").value.trim();
+        const price = Number(row.querySelector(".esc-price").value) || 0;
+        const ordered = Number(row.querySelector(".esc-ord").value) || 0;
+        const delivered = Number(row.querySelector(".esc-del").value) || 0;
+
+        orderedTotalValue += price * ordered;
+        deliveredTotalValue += price * delivered;
+
+        if (delivered !== ordered) {
+          const diff = delivered - ordered;
+          discrepancies.push(
+            `${name}: Ordered ${ordered}, Delivered ${delivered} (${diff > 0 ? "+" + diff : diff})`
+          );
+        }
+      });
+
+      const isFullMatch = discrepancies.length === 0 && Math.abs(deliveredTotalValue - invoiceAmount) < 1;
+
+      if (isFullMatch) {
+        escrowVerdictBox.innerHTML = `
+          <div style="padding:0.9rem;border-radius:10px;background:rgba(16,185,129,0.16);border:1px solid #10b981;">
+            <strong style="color:#6ee7b7;font-size:1rem;">✅ 100% GATE MATCH — ESCROW PAYOUT APPROVED</strong>
+            <p style="margin-top:0.4rem;"><strong>${formatGHS(deliveredTotalValue)}</strong> cleared for release to <strong>${depotName}</strong> (${invoiceNo}).</p>
+            <p class="muted" style="margin-top:0.25rem;">Order Date: ${orderDate} • Delivery Date: ${deliveryDate}</p>
+          </div>
+        `;
+        if (escrowHistoryList) {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${invoiceNo}:</strong> ${formatGHS(deliveredTotalValue)} released to ${depotName} (100% Match).`;
+          escrowHistoryList.prepend(li);
+        }
+        showToast(`Escrow funds released for ${invoiceNo}`);
+      } else {
+        escrowVerdictBox.innerHTML = `
+          <div style="padding:0.9rem;border-radius:10px;background:rgba(239,68,68,0.18);border:1px solid #f87171;">
+            <strong style="color:#fca5a5;font-size:1rem;">⚠️ VARIANCE HOLD — PARTIAL ESCROW LOCKED</strong>
+            <p style="margin-top:0.4rem;">Verified Delivered Value: <strong>${formatGHS(deliveredTotalValue)}</strong> vs. Invoice Total: <strong>${formatGHS(invoiceAmount)}</strong>.</p>
+            <p style="margin-top:0.35rem;font-size:0.88rem;"><strong>Discrepancies Flagged:</strong> ${
+              discrepancies.length ? discrepancies.join(" • ") : "Invoice amount does not equal line-item total."
+            }</p>
+          </div>
+        `;
+        if (escrowHistoryList) {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${invoiceNo}:</strong> Held in Escrow — ${formatGHS(deliveredTotalValue)} verified vs. ${formatGHS(invoiceAmount)} billed.`;
+          escrowHistoryList.prepend(li);
+        }
+        showToast(`Escrow hold triggered for ${invoiceNo}`);
       }
     });
-
-    const verdictBox = document.getElementById("escrowVerdictBox");
-    const historyList = document.getElementById("escrowHistoryList");
-    const li = document.createElement("li");
-
-    if (shortages.length === 0 && totalOrderedValue > 0) {
-      verdictBox.className = "verdict-box approved";
-      verdictBox.innerHTML = `
-        <h4>✅ 100% DELIVERY MATCH — ESCROW RELEASED TO DEPOT</h4>
-        <p><strong>Depot:</strong> ${depot} | <strong>Invoice:</strong> ${invoiceNo} (${fileName})</p>
-        <p><strong>Order Date:</strong> ${orderDate} → <strong>Delivered:</strong> ${deliveryDate}</p>
-        <p style="margin-top:8px;">All ordered quantities match actual gate counts. Full <strong>${formatGHS(totalDeliveredValue)}</strong> has been approved for immediate release to ${depot}.</p>
-      `;
-      li.innerHTML = `<strong>${invoiceNo}:</strong> ${formatGHS(totalDeliveredValue)} released to ${depot} (100% Match).`;
-      showToast(`BuildGh Escrow: Verified 100% match! ${formatGHS(totalDeliveredValue)} released to ${depot}.`);
-    } else {
-      const withheld = Math.max(0, totalOrderedValue - totalDeliveredValue);
-      verdictBox.className = "verdict-box held";
-      verdictBox.innerHTML = `
-        <h4>🚫 SHORT DELIVERY DETECTED — ESCROW PARTIALLY FROZEN</h4>
-        <p><strong>Depot:</strong> ${depot} | <strong>Invoice:</strong> ${invoiceNo} (${fileName})</p>
-        <p><strong>Order Date:</strong> ${orderDate} → <strong>Delivered:</strong> ${deliveryDate}</p>
-        <ul>${shortages.map(s => `<li>${s}</li>`).join("")}</ul>
-        <p><strong>Payable for Delivered Items:</strong> ${formatGHS(totalDeliveredValue)}<br>
-        <strong>Withheld in Escrow Until Shortage Resolved:</strong> ${formatGHS(withheld)}</p>
-      `;
-      li.innerHTML = `<strong>${invoiceNo}:</strong> Shortage flagged for ${depot}. ${formatGHS(withheld)} frozen in escrow.`;
-      showToast(`BuildGh Escrow Alert: Delivery shortage detected! ${formatGHS(withheld)} held back.`);
-    }
-
-    historyList.prepend(li);
-  });
-}
-
-// ==========================================
-// 8. DAILY SITE SCHEDULE & EXACT-TIME USAGE TRACKER
-// ==========================================
-function loadProjectIntoSiteTracker(tender) {
-  activeTender = tender;
-  activeSiteMaterials = JSON.parse(JSON.stringify(tender.materials));
-  document.getElementById("activeProjectName").textContent = tender.title;
-
-  const optionsHtml = activeSiteMaterials
-    .map(m => `<option value="${m.id}">${m.name} (${m.unit})</option>`)
-    .join("");
-
-  document.getElementById("planMaterialSelect").innerHTML = optionsHtml;
-  document.getElementById("usageMaterialSelect").innerHTML = optionsHtml;
-
-  // Set default exact time to current local time
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  document.getElementById("usageTimeInput").value = `${hh}:${mm}`;
-
-  // Seed initial timestamped logs
-  document.getElementById("timestampLogList").innerHTML = `
-    <li><strong>[08:15]</strong> Site Manager recorded initial morning draw for ${tender.title}.</li>
-    <li><strong>[07:30]</strong> Site Supervisor published daily resource schedule (${document.getElementById("scheduleDateInput").value}).</li>
-  `;
-
-  renderSiteMaterialTable();
-}
-
-function renderSiteMaterialTable() {
-  const tbody = document.getElementById("siteMaterialTableBody");
-  let alerts = [];
-  let sumDailyPct = 0;
-
-  tbody.innerHTML = activeSiteMaterials.map(mat => {
-    const dailyPct = mat.plannedToday > 0 ? (mat.usedToday / mat.plannedToday) * 100 : 0;
-    const boqPct = mat.boqTotal > 0 ? (mat.boqUsed / mat.boqTotal) * 100 : 0;
-    sumDailyPct += dailyPct;
-
-    let fillClass = "";
-    let statusBadge = `<span class="status-ok">ON SCHEDULE</span>`;
-
-    if (dailyPct > 100 || boqPct > 100) {
-      fillClass = "over";
-      statusBadge = `<span class="status-over">EXCEEDED PLAN</span>`;
-      alerts.push(`${mat.name} is at ${dailyPct.toFixed(1)}% of today's plan (${mat.usedToday}/${mat.plannedToday} ${mat.unit})`);
-    } else if (dailyPct >= 85) {
-      fillClass = "warn";
-      statusBadge = `<span class="status-warn">NEARING LIMIT</span>`;
-    }
-
-    const barWidth = Math.min(100, dailyPct).toFixed(0);
-
-    return `
-      <tr>
-        <td><strong>${mat.name}</strong></td>
-        <td>${mat.plannedToday.toLocaleString()} ${mat.unit}</td>
-        <td><strong>${mat.usedToday.toLocaleString()} ${mat.unit}</strong></td>
-        <td class="pct-cell">
-          <strong>${dailyPct.toFixed(1)}%</strong>
-          <div class="progress-track">
-            <div class="progress-fill ${fillClass}" style="width:${barWidth}%"></div>
-          </div>
-        </td>
-        <td>${mat.boqTotal.toLocaleString()} ${mat.unit}</td>
-        <td><strong>${boqPct.toFixed(1)}%</strong></td>
-        <td>${statusBadge}</td>
-      </tr>
-    `;
-  }).join("");
-
-  const avgDailyPct = activeSiteMaterials.length > 0 ? (sumDailyPct / activeSiteMaterials.length).toFixed(1) : "0.0";
-  document.getElementById("overallDailyPct").textContent = `${avgDailyPct}%`;
-
-  const banner = document.getElementById("varianceAlertBanner");
-  if (alerts.length > 0) {
-    banner.classList.remove("hidden");
-    document.getElementById("varianceAlertText").textContent = alerts.join(" | ");
-  } else {
-    banner.classList.add("hidden");
   }
-}
 
-function setupSiteTrackerForms() {
-  // 1. Site Supervisor sets daily schedule & planned resource quantity
-  document.getElementById("supervisorForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const dateVal = document.getElementById("scheduleDateInput").value;
-    const tradeVal = document.getElementById("scheduleTradeInput").value.trim();
-    const matId = document.getElementById("planMaterialSelect").value;
-    const plannedQty = Number(document.getElementById("planQtyInput").value);
+  // =========================================================
+  // 4. DAILY SITE SCHEDULE & MATERIAL TRACKER
+  // =========================================================
+  let siteMaterials = JSON.parse(JSON.stringify(selectedTender.boq));
+  let usageLogs = [
+    {
+      time: "08:15",
+      material: "42.5R Portland Cement (50kg)",
+      qty: 55,
+      unit: "bags",
+      zone: "Spillway Apron Bay 2"
+    },
+    {
+      time: "10:40",
+      material: "42.5R Portland Cement (50kg)",
+      qty: 40,
+      unit: "bags",
+      zone: "Crest Retaining Wall"
+    },
+    {
+      time: "11:05",
+      material: "16mm High-Tensile Rebar",
+      qty: 4,
+      unit: "tons",
+      zone: "Spillway Apron Bay 2"
+    }
+  ];
 
-    const mat = activeSiteMaterials.find(m => m.id === matId);
-    if (!mat || plannedQty <= 0) return;
+  const activeProjectName = document.getElementById("activeProjectName");
+  const planMaterialSelect = document.getElementById("planMaterialSelect");
+  const usageMaterialSelect = document.getElementById("usageMaterialSelect");
+  const usageTimeInput = document.getElementById("usageTimeInput");
+  const supervisorForm = document.getElementById("supervisorForm");
+  const managerUsageForm = document.getElementById("managerUsageForm");
+  const siteMaterialTableBody = document.getElementById("siteMaterialTableBody");
+  const overallDailyPct = document.getElementById("overallDailyPct");
+  const activeScheduleBanner = document.getElementById("activeScheduleBanner");
+  const timestampLogList = document.getElementById("timestampLogList");
+  const varianceAlertBanner = document.getElementById("varianceAlertBanner");
+  const varianceAlertText = document.getElementById("varianceAlertText");
+  const sendWhatsappAlertBtn = document.getElementById("sendWhatsappAlertBtn");
 
-    mat.plannedToday = plannedQty;
-    document.getElementById("activeScheduleBanner").innerHTML =
-      `Active Schedule: <strong>${tradeVal}</strong> (${dateVal})`;
+  // Pre-fill current time in Site Manager time input
+  if (usageTimeInput) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    usageTimeInput.value = `${hh}:${mm}`;
+  }
 
-    renderSiteMaterialTable();
+  function populateMaterialDropdowns() {
+    const optionsHtml = siteMaterials
+      .map((m, idx) => `<option value="${idx}">${m.name} (${m.unit})</option>`)
+      .join("");
+    if (planMaterialSelect) planMaterialSelect.innerHTML = optionsHtml;
+    if (usageMaterialSelect) usageMaterialSelect.innerHTML = optionsHtml;
+  }
 
-    const logList = document.getElementById("timestampLogList");
-    const li = document.createElement("li");
-    li.style.borderLeftColor = "#1d4ed8";
-    li.innerHTML = `<strong>[Supervisor Plan • ${dateVal}]</strong> Scheduled <strong>${plannedQty.toLocaleString()} ${mat.unit}</strong> of ${mat.name} for <em>${tradeVal}</em>.`;
-    logList.prepend(li);
+  function loadProjectIntoSiteTracker(tender) {
+    siteMaterials = JSON.parse(JSON.stringify(tender.boq));
+    if (activeProjectName) activeProjectName.textContent = tender.title;
+    populateMaterialDropdowns();
+    renderSiteTracker();
+    showToast(`Loaded BOQ for ${tender.id} into Daily Site Tracker`);
+  }
 
-    showToast(`Supervisor Plan Updated: ${plannedQty} ${mat.unit} of ${mat.name} scheduled.`);
-  });
+  function renderSiteTracker() {
+    if (!siteMaterialTableBody) return;
 
-  // 2. Site Manager records exact-time actual usage
-  document.getElementById("managerUsageForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const matId = document.getElementById("usageMaterialSelect").value;
-    const exactTime = document.getElementById("usageTimeInput").value;
-    const usedQty = Number(document.getElementById("usageQtyInput").value);
-    const zone = document.getElementById("usageSectionInput").value.trim();
+    let totalPlanned = 0;
+    let totalUsed = 0;
+    let overruns = [];
 
-    const mat = activeSiteMaterials.find(m => m.id === matId);
-    if (!mat || usedQty <= 0) return;
+    siteMaterialTableBody.innerHTML = siteMaterials
+      .map((m) => {
+        totalPlanned += m.plannedToday;
+        totalUsed += m.usedToday;
 
-    mat.usedToday += usedQty;
-    mat.boqUsed += usedQty;
-    renderSiteMaterialTable();
+        const dailyPct = m.plannedToday > 0 ? (m.usedToday / m.plannedToday) * 100 : 0;
+        const boqPct = m.boqTotal > 0 ? (m.cumUsed / m.boqTotal) * 100 : 0;
+        const isOverrun = dailyPct > 100 || boqPct > 100;
 
-    const pctNow = ((mat.usedToday / mat.plannedToday) * 100).toFixed(1);
-    const logList = document.getElementById("timestampLogList");
-    const li = document.createElement("li");
-    li.innerHTML = `<strong>[${exactTime}]</strong> Site Manager recorded <strong>${usedQty.toLocaleString()} ${mat.unit}</strong> of ${mat.name} used at <em>${zone}</em> (Daily usage now at <strong>${pctNow}%</strong>).`;
-    logList.prepend(li);
+        if (isOverrun) {
+          overruns.push(`${m.name} (${dailyPct.toFixed(1)}% of today's plan)`);
+        }
 
-    showToast(`Recorded ${usedQty} ${mat.unit} at ${exactTime} (${pctNow}% of daily plan).`);
-  });
+        const statusBadge = isOverrun
+          ? `<span style="color:#fca5a5;font-weight:700;">⚠️ Overrun (${dailyPct.toFixed(0)}%)</span>`
+          : dailyPct >= 85
+          ? `<span style="color:#fcd34d;font-weight:600;">⚡ Near Target</span>`
+          : `<span style="color:#6ee7b7;font-weight:600;">✓ Within Plan</span>`;
 
-  // WhatsApp / Director Alert Button
-  document.getElementById("sendWhatsappAlertBtn").addEventListener("click", () => {
-    const msg = document.getElementById("varianceAlertText").textContent;
-    showToast(`BuildGh Alert sent to Project Director & QS: "${msg}"`);
-  });
-}
+        return `
+          <tr>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.plannedToday} ${m.unit}</td>
+            <td><strong>${m.usedToday} ${m.unit}</strong></td>
+            <td><strong>${dailyPct.toFixed(1)}%</strong></td>
+            <td>${m.boqTotal.toLocaleString()} ${m.unit}</td>
+            <td>${boqPct.toFixed(1)}%</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    const overallPct = totalPlanned > 0 ? (totalUsed / totalPlanned) * 100 : 0;
+    if (overallDailyPct) overallDailyPct.textContent = `${overallPct.toFixed(1)}%`;
+
+    if (varianceAlertBanner && varianceAlertText) {
+      if (overruns.length > 0) {
+        varianceAlertBanner.classList.remove("hidden");
+        varianceAlertText.textContent = `Actual site draw exceeded Supervisor's daily plan on: ${overruns.join(", ")}.`;
+      } else {
+        varianceAlertBanner.classList.add("hidden");
+      }
+    }
+
+    if (timestampLogList) {
+      timestampLogList.innerHTML = usageLogs
+        .map(
+          (log) =>
+            `<li><strong>[${log.time}]</strong> Drew <strong>${log.qty} ${log.unit}</strong> of <strong>${log.material}</strong> — <em>${log.zone}</em></li>`
+        )
+        .join("");
+    }
+  }
+
+  if (supervisorForm) {
+    supervisorForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dateVal = document.getElementById("scheduleDateInput").value;
+      const tradeVal = document.getElementById("scheduleTradeInput").value.trim();
+      const matIdx = Number(planMaterialSelect.value);
+      const qtyVal = Math.max(1, Number(document.getElementById("planQtyInput").value) || 0);
+
+      if (siteMaterials[matIdx]) {
+        siteMaterials[matIdx].plannedToday = qtyVal;
+      }
+      if (activeScheduleBanner) {
+        activeScheduleBanner.innerHTML = `Active Schedule: <strong>${tradeVal}</strong> (${dateVal})`;
+      }
+      renderSiteTracker();
+      showToast("Supervisor daily resource plan updated");
+    });
+  }
+
+  if (managerUsageForm) {
+    managerUsageForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const matIdx = Number(usageMaterialSelect.value);
+      const timeVal = usageTimeInput.value || "12:00";
+      const qtyVal = Math.max(1, Number(document.getElementById("usageQtyInput").value) || 0);
+      const zoneVal = document.getElementById("usageSectionInput").value.trim();
+
+      const mat = siteMaterials[matIdx];
+      if (!mat) return;
+
+      mat.usedToday += qtyVal;
+      mat.cumUsed += qtyVal;
+
+      usageLogs.unshift({
+        time: timeVal,
+        material: mat.name,
+        qty: qtyVal,
+        unit: mat.unit,
+        zone: zoneVal
+      });
+
+      renderSiteTracker();
+      showToast(`Logged ${qtyVal} ${mat.unit} of ${mat.name} at ${timeVal}`);
+    });
+  }
+
+  if (sendWhatsappAlertBtn) {
+    sendWhatsappAlertBtn.addEventListener("click", () => {
+      showToast("Variance alert dispatched to Project Director");
+    });
+  }
+
+  populateMaterialDropdowns();
+  renderSiteTracker();
+});
