@@ -6,12 +6,12 @@
 
 :root {
   --bg: #070d19;
-  --surface: rgba(15, 23, 42, 0.86);
-  --surface-alt: rgba(15, 23, 42, 0.76);
-  --card: rgba(30, 41, 59, 0.9);
-  --border: rgba(148, 163, 184, 0.25);
+  --surface: transparent;
+  --surface-alt: transparent;
+  --card: rgba(15, 23, 42, 0.84);
+  --border: rgba(148, 163, 184, 0.28);
   --text: #f8fafc;
-  --muted: #cbd5e1;
+  --muted: #e2e8f0;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
   --gold: #f59e0b;
@@ -29,7 +29,7 @@ body {
   line-height: 1.6;
   background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(7, 13, 25, 0.58), rgba(7, 13, 25, 0.76)),
+    linear-gradient(rgba(7, 13, 25, 0.14), rgba(7, 13, 25, 0.34)),
     url("IMG_1777.jpeg");
   background-size: cover;
   background-position: center top;
@@ -63,7 +63,7 @@ a {
 
 /* Top Commodity Ticker */
 .ticker-bar {
-  background-color: rgba(15, 23, 42, 0.95);
+  background-color: rgba(15, 23, 42, 0.92);
   border-bottom: 1px solid var(--border);
   padding: 0.55rem 0;
   font-size: 0.85rem;
@@ -77,9 +77,9 @@ a {
 }
 
 .badge-live {
-  background-color: rgba(245, 158, 11, 0.2);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.45);
   font-size: 0.72rem;
   font-weight: 700;
   padding: 0.2rem 0.6rem;
@@ -103,7 +103,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 900;
-  background-color: rgba(7, 13, 25, 0.88);
+  background-color: rgba(7, 13, 25, 0.82);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -178,7 +178,7 @@ a {
 /* Hero Section */
 .hero {
   padding: 4rem 0 3.25rem;
-  background: linear-gradient(180deg, rgba(7, 13, 25, 0.35) 0%, rgba(7, 13, 25, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(7, 13, 25, 0.05) 0%, rgba(7, 13, 25, 0.22) 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -191,6 +191,7 @@ a {
   text-transform: uppercase;
   color: #93c5fd;
   margin-bottom: 0.65rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .hero h1 {
@@ -198,13 +199,15 @@ a {
   line-height: 1.2;
   max-width: 820px;
   margin-bottom: 1rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
 .hero-content > p {
-  color: var(--muted);
+  color: #ffffff;
   max-width: 740px;
   font-size: 1.02rem;
   margin-bottom: 1.6rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 .hero-actions {
@@ -230,7 +233,7 @@ a {
 
 .stat-box h3 {
   font-size: 1.25rem;
-  color: #fcd34d;
+  color: #fde68a;
   margin-bottom: 0.2rem;
 }
 
@@ -273,17 +276,17 @@ a {
 }
 
 .btn-secondary {
-  background-color: rgba(59, 130, 246, 0.18);
-  color: #93c5fd;
-  border-color: rgba(59, 130, 246, 0.4);
+  background-color: rgba(30, 58, 138, 0.85);
+  color: #dbeafe;
+  border-color: rgba(147, 197, 253, 0.45);
 }
 
 .btn-secondary:hover {
-  background-color: rgba(59, 130, 246, 0.28);
+  background-color: rgba(37, 99, 235, 0.9);
 }
 
 .btn-outline {
-  background-color: rgba(15, 23, 42, 0.72);
+  background-color: rgba(15, 23, 42, 0.82);
   color: var(--text);
   border-color: var(--border);
 }
@@ -316,12 +319,17 @@ a {
 
 .section-header h2 {
   font-size: clamp(1.45rem, 3vw, 2rem);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 .section-desc {
   max-width: 540px;
-  color: var(--muted);
+  color: #ffffff;
   font-size: 0.94rem;
+  background-color: rgba(15, 23, 42, 0.76);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
 }
 
 /* Filter Bar & Tender Grid */
@@ -376,6 +384,10 @@ a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  background-color: rgba(15, 23, 42, 0.82);
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
 }
 
 .price-board-top,
@@ -390,7 +402,7 @@ a {
 
 .estimator-summary,
 .overall-metric {
-  background-color: rgba(15, 23, 42, 0.8);
+  background-color: rgba(15, 23, 42, 0.88);
   border: 1px solid var(--border);
   padding: 0.65rem 1rem;
   border-radius: 10px;
@@ -425,7 +437,7 @@ a {
 .data-table th {
   color: #93c5fd;
   font-weight: 600;
-  background-color: rgba(15, 23, 42, 0.65);
+  background-color: rgba(15, 23, 42, 0.75);
 }
 
 /* Forms & Escrow / Role Layouts */
@@ -471,7 +483,7 @@ input,
 select,
 textarea {
   width: 100%;
-  background-color: rgba(15, 23, 42, 0.9);
+  background-color: rgba(15, 23, 42, 0.92);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -488,7 +500,7 @@ textarea:focus {
 }
 
 .items-compare-box {
-  background-color: rgba(15, 23, 42, 0.6);
+  background-color: rgba(15, 23, 42, 0.68);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.9rem;
@@ -505,7 +517,7 @@ textarea:focus {
 .verdict-placeholder,
 .log-box {
   margin-top: 1rem;
-  background-color: rgba(15, 23, 42, 0.75);
+  background-color: rgba(15, 23, 42, 0.82);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1rem;
@@ -535,13 +547,13 @@ textarea:focus {
 }
 
 .badge-supervisor {
-  background-color: rgba(59, 130, 246, 0.2);
-  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.25);
+  color: #bfdbfe;
 }
 
 .badge-manager {
-  background-color: rgba(16, 185, 129, 0.2);
-  color: #6ee7b7;
+  background-color: rgba(16, 185, 129, 0.25);
+  color: #a7f3d0;
 }
 
 .supervisor-border {
@@ -557,7 +569,7 @@ textarea:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  background-color: rgba(127, 29, 29, 0.9);
+  background-color: rgba(127, 29, 29, 0.92);
   border: 1px solid #f87171;
   border-radius: 12px;
   padding: 1rem 1.25rem;
@@ -635,7 +647,7 @@ textarea:focus {
 
 /* Footer */
 .footer {
-  background-color: rgba(7, 13, 25, 0.94);
+  background-color: rgba(7, 13, 25, 0.92);
   padding: 2rem 0;
   font-size: 0.9rem;
 }
