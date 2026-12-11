@@ -30,7 +30,7 @@ body {
   background-color: var(--bg);
   background-image:
     linear-gradient(rgba(7, 13, 25, 0.68), rgba(7, 13, 25, 0.86)),
-    url("img-1777.jpeg");
+    url("IMG-1777.jpeg");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
