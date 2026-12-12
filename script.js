@@ -1,22 +1,64 @@
-const REGIONAL_RATES = {
-  "Greater Accra": { cement: 108.00, steel: 11450, chippings: 4200, blocks: 11.50, boards: 85.00 },
-  "Ashanti":       { cement: 112.00, steel: 11650, chippings: 3950, blocks: 11.00, boards: 80.00 },
-  "Central":       { cement: 110.00, steel: 11550, chippings: 4100, blocks: 11.20, boards: 82.00 },
-  "Western":       { cement: 111.50, steel: 11600, chippings: 4150, blocks: 11.40, boards: 78.00 },
-  "Eastern":       { cement: 110.50, steel: 11500, chippings: 4000, blocks: 11.00, boards: 80.00 },
-  "Volta":         { cement: 114.00, steel: 11800, chippings: 4300, blocks: 11.80, boards: 84.00 },
-  "Northern":      { cement: 124.00, steel: 12400, chippings: 4850, blocks: 13.00, boards: 95.00 },
-  "Upper East":    { cement: 128.00, steel: 12750, chippings: 5100, blocks: 13.50, boards: 98.00 },
-  "Upper West":    { cement: 130.00, steel: 12900, chippings: 5250, blocks: 13.80, boards: 100.00 },
-  "Bono":          { cement: 116.00, steel: 11900, chippings: 4250, blocks: 11.60, boards: 82.00 }
-};
+// 2026 Ghana Standard Construction Material Benchmarks (Tema-Accra Baseline)
+const GHANA_2026_MATERIALS = [
+  // 1. Substructure & Structural Frame (Concrete, Steel & Masonry)
+  { id: "cem-325", category: "Substructure", name: "Cement (32.5R Grade)", unit: "50kg bag", min: 85, max: 100, notes: "Standard masonry/plastering grade (e.g., CIMAF, Ghacem)", manufactured: true },
+  { id: "cem-425", category: "Substructure", name: "Cement (42.5R Grade)", unit: "50kg bag", min: 110, max: 145, notes: "High-strength structural grade", manufactured: true },
+  { id: "rod-mild", category: "Substructure", name: "Iron Rods (Mild Steel)", unit: "Per tonne", min: 7300, max: 7500, notes: "Local market benchmark", manufactured: true },
+  { id: "rod-ht", category: "Substructure", name: "High-Tensile Steel Reinforcement", unit: "Per tonne", min: 19000, max: 25500, notes: "Heavy structural/commercial specification", manufactured: true },
+  { id: "rod-12mm", category: "Substructure", name: "Iron Rod (12mm)", unit: "Per length (12m)", min: 110, max: 170, notes: "Varies by mild vs. high-tensile grade", manufactured: true },
+  { id: "rod-16mm", category: "Substructure", name: "Iron Rod (16mm)", unit: "Per length (12m)", min: 190, max: 280, notes: "Varies by mild vs. high-tensile grade", manufactured: true },
+  { id: "blk-6in", category: "Substructure", name: "Sandcrete Block (6-inch)", unit: "Each", min: 5, max: 8, notes: "Hollow or solid", manufactured: false },
+  { id: "blk-9in", category: "Substructure", name: "Sandcrete Block (9-inch)", unit: "Each", min: 7, max: 11, notes: "Hollow or solid", manufactured: false },
+  { id: "sand-rough", category: "Substructure", name: "Rough Sand", unit: "Per trip / double-axle", min: 1200, max: 2800, notes: "Varies by truck capacity (single vs. double-axle)", manufactured: false },
+  { id: "chippings", category: "Substructure", name: "Stone Chippings (Aggregate)", unit: "Per trip", min: 1800, max: 3500, notes: "Varies by quarry distance and truck size", manufactured: false },
 
-const INDEX_BENCHMARKS = {
-  cement: { max: 140 },
-  steel: { max: 14000 },
-  chippings: { max: 6000 },
-  blocks: { max: 16 },
-  boards: { max: 120 }
+  // 2. Timber & Formwork
+  { id: "wawa-2x3", category: "Timber", name: "Wawa Timber (2x3)", unit: "Per piece (16 ft)", min: 20, max: 25, notes: "Softwood for purlins/formwork", manufactured: false },
+  { id: "wawa-2x4", category: "Timber", name: "Wawa Timber (2x4)", unit: "Per piece (16 ft)", min: 30, max: 40, notes: "Softwood for trusses, rafters, and shuttering", manufactured: false },
+  { id: "plywood", category: "Timber", name: "Plywood", unit: "Per sheet (8x4 ft)", min: 105, max: 105, notes: "Standard formwork/soffit sheet", manufactured: true },
+  { id: "nails", category: "Timber", name: "Wire Nails", unit: "Per kg", min: 23, max: 23, notes: "Assorted sizes for carpentry/formwork", manufactured: true },
+
+  // 3. Roofing
+  { id: "roof-aluzinc", category: "Roofing", name: "Aluzinc Roofing Sheets", unit: "Per m²", min: 130, max: 160, notes: "Varies by gauge thickness (0.3mm - 0.6mm)", manufactured: true },
+  { id: "roof-alum", category: "Roofing", name: "Aluminium Long-Span Sheets", unit: "Per m²", min: 120, max: 260, notes: "Preferred in coastal regions for corrosion resistance", manufactured: true },
+  { id: "roof-ibr", category: "Roofing", name: "IBR Roofing Sheets", unit: "Per m²", min: 140, max: 170, notes: "Industrial Box Rib profile", manufactured: true },
+  { id: "roof-stone", category: "Roofing", name: "Stone-Coated Roofing Tiles", unit: "Per m²", min: 200, max: 250, notes: "Premium residential roofing", manufactured: true },
+  { id: "roof-felt", category: "Roofing", name: "Roofing Felt (Underlay)", unit: "Per m²", min: 25, max: 40, notes: "Waterproofing membrane", manufactured: true },
+  { id: "roof-gutter", category: "Roofing", name: "PVC Rain Gutters & Downpipes", unit: "Per length", min: 80, max: 150, notes: "Standard drainage accessories", manufactured: true },
+
+  // 4. Finishes, Ceilings & Joinery
+  { id: "pop-cem", category: "Finishes", name: "Plaster of Paris (POP) Cement", unit: "40kg bag", min: 80, max: 95, notes: "Ceiling casting and cornices", manufactured: true },
+  { id: "gypsum", category: "Finishes", name: "Gypsum Plasterboard", unit: "Per sheet", min: 180, max: 200, notes: "Drywall and suspended ceilings", manufactured: true },
+  { id: "pvc-ceil", category: "Finishes", name: "PVC Ceiling Panels", unit: "Each / strip", min: 110, max: 190, notes: "Tongue-and-groove panels", manufactured: true },
+  { id: "tile-cer", category: "Finishes", name: "Ceramic Floor Tiles (40x40cm)", unit: "Per box", min: 165, max: 185, notes: "Standard residential tiling", manufactured: true },
+  { id: "tile-por", category: "Finishes", name: "Porcelain Floor Tiles (60x60cm)", unit: "Per box", min: 155, max: 260, notes: "Vitrified/polished finish", manufactured: true },
+  { id: "paint-int", category: "Finishes", name: "Interior Emulsion Paint", unit: "20-litre bucket", min: 281, max: 300, notes: "Standard matte emulsion", manufactured: true },
+  { id: "paint-ext", category: "Finishes", name: "Exterior Emulsion / Acrylic Paint", unit: "20-litre bucket", min: 401, max: 511, notes: "Weather-resistant finish", manufactured: true },
+  { id: "door-wood", category: "Finishes", name: "Interior Wooden Doors", unit: "Each", min: 800, max: 2500, notes: "Flush or panel hardwood doors", manufactured: false },
+  { id: "door-sec", category: "Finishes", name: "Metal Security Doors", unit: "Each", min: 1750, max: 8000, notes: "External entrance doors (varies by gauge/lock)", manufactured: true },
+  { id: "win-alum", category: "Finishes", name: "Aluminium Sliding Windows", unit: "Each", min: 600, max: 2000, notes: "Standard glazed frames", manufactured: true },
+
+  // 5. Plumbing & Electrical (MEP)
+  { id: "pvc-half", category: "MEP", name: "PVC Pressure Pipe (1/2-inch)", unit: "Per length", min: 25, max: 40, notes: "Cold water supply", manufactured: true },
+  { id: "pvc-3in", category: "MEP", name: "PVC Soil/Waste Pipe (3-inch)", unit: "Per length", min: 95, max: 125, notes: "Drainage", manufactured: true },
+  { id: "wc-set", category: "MEP", name: "Water Closet (WC) with Cistern", unit: "Per set", min: 750, max: 2500, notes: "Ceramic sanitary ware", manufactured: true },
+  { id: "polytank", category: "MEP", name: "Polytank / Water Storage Tank", unit: "1,000-litre tank", min: 1200, max: 2815, notes: "Overhead/ground storage", manufactured: true },
+  { id: "cable-25", category: "MEP", name: "Electrical Cable (2.5mm²)", unit: "Per 90m coil", min: 470, max: 610, notes: "Ring main / socket wiring", manufactured: true },
+  { id: "switches", category: "MEP", name: "Electrical Switches & Sockets", unit: "Each", min: 20, max: 60, notes: "Standard plastic/metallic faceplates", manufactured: true }
+];
+
+// Regional Adjustment Factors (2026 Ghana Regional Construction Cost Index)
+const REGIONAL_ADJUSTMENTS = {
+  "Greater Accra": { mfgMult: 1.00, localMult: 1.00, note: "Tema-Accra corridor baseline (0% adjustment)." },
+  "Ashanti":       { mfgMult: 1.045, localMult: 0.99, note: "+4.5% inland haulage on manufactured items; local aggregates slightly lower." },
+  "Central":       { mfgMult: 0.984, localMult: 0.984, note: "Coastal/Central adjustment: ~1.6% lower overall due to local labour and aggregate rates." },
+  "Western":       { mfgMult: 0.984, localMult: 0.984, note: "Coastal/Western adjustment: ~1.6% lower overall than Tema-Accra baseline." },
+  "Eastern":       { mfgMult: 1.02, localMult: 0.99, note: "+2.0% inland haulage on manufactured goods." },
+  "Volta":         { mfgMult: 1.035, localMult: 1.00, note: "+3.5% haulage adjustment on manufactured materials." },
+  "Bono":          { mfgMult: 1.06, localMult: 1.01, note: "+6.0% middle-belt transport premium on manufactured items." },
+  "Northern":      { mfgMult: 1.15, localMult: 1.08, note: "+15.0% northern transport premium on manufactured materials." },
+  "Upper East":    { mfgMult: 1.18, localMult: 1.10, note: "+18.0% maximum northern transport premium on manufactured goods (cement, steel, roofing)." },
+  "Upper West":    { mfgMult: 1.18, localMult: 1.10, note: "+18.0% maximum northern transport premium on manufactured goods (cement, steel, roofing)." }
 };
 
 const TENDERS_DATA = [
@@ -39,11 +81,27 @@ const BUILDGH_ESCROW_ACCOUNT = {
 const STORAGE_KEYS = {
   theme: "buildgh_theme",
   region: "buildgh_selected_region",
-  escrowLogs: "buildgh_escrow_logs_v1",
-  siteLogs: "buildgh_site_logs_v1"
+  escrowLogs: "buildgh_escrow_logs_v2",
+  siteLogs: "buildgh_site_logs_v2"
 };
 
+let activeRegion = "Greater Accra";
+let activePriceCategory = "All";
 let latestOverLimitPayload = null;
+
+function formatGhs(val) {
+  return val >= 100
+    ? Number(val).toLocaleString("en-GH", { maximumFractionDigits: 0 })
+    : Number(val).toFixed(2);
+}
+
+function getAdjustedMaterial(mat, regionName) {
+  const adj = REGIONAL_ADJUSTMENTS[regionName] || REGIONAL_ADJUSTMENTS["Greater Accra"];
+  const mult = mat.manufactured ? adj.mfgMult : adj.localMult;
+  const adjMin = +(mat.min * mult).toFixed(2);
+  const adjMax = +(mat.max * mult).toFixed(2);
+  return { ...mat, adjMin, adjMax };
+}
 
 function formatGhanaPhoneForWa(rawPhone) {
   const digits = String(rawPhone || "").replace(/\D/g, "");
@@ -70,69 +128,115 @@ function saveList(key, items) {
   }
 }
 
-// Update Vertical Bar Graph at Top of Page
-function updateTopIndexBars(regionName, rates) {
+// Update Top Vertical Bar Graph with Regional Ceiling Limits
+function updateTopIndexBars(regionName) {
   const badge = document.getElementById("indexRegionBadge");
   if (badge) {
-    badge.textContent = `10-REGION GHANA INDEX (${regionName.toUpperCase()})`;
+    badge.textContent = `2026 GHANA STANDARD CEILING INDEX (${regionName.toUpperCase()})`;
   }
 
+  const keyIds = ["cem-425", "rod-ht", "chippings", "blk-6in", "roof-aluzinc"];
   const cols = document.querySelectorAll(".bar-plot-area .bar-col");
-  if (!cols.length || !rates) return;
 
-  const items = [
-    { val: rates.cement, text: `GHS ${rates.cement.toFixed(0)}`, max: INDEX_BENCHMARKS.cement.max },
-    { val: rates.steel, text: `GHS ${rates.steel.toLocaleString()}`, max: INDEX_BENCHMARKS.steel.max },
-    { val: rates.chippings, text: `GHS ${rates.chippings.toLocaleString()}`, max: INDEX_BENCHMARKS.chippings.max },
-    { val: rates.blocks, text: `GHS ${rates.blocks.toFixed(2)}`, max: INDEX_BENCHMARKS.blocks.max },
-    { val: rates.boards, text: `GHS ${rates.boards.toFixed(0)}`, max: INDEX_BENCHMARKS.boards.max }
-  ];
+  keyIds.forEach((id, idx) => {
+    const baseMat = GHANA_2026_MATERIALS.find(m => m.id === id);
+    const col = cols[idx];
+    if (!baseMat || !col) return;
 
-  cols.forEach((col, index) => {
-    const item = items[index];
-    if (!item) return;
+    const adj = getAdjustedMaterial(baseMat, regionName);
+    const northernPeak = getAdjustedMaterial(baseMat, "Upper East").adjMax;
+    const pct = Math.max(20, Math.min(96, Math.round((adj.adjMax / northernPeak) * 100)));
+
     const valEl = col.querySelector(".bar-val");
     const stickEl = col.querySelector(".bar-stick");
-    if (valEl) valEl.textContent = item.text;
-    if (stickEl) {
-      const pct = Math.max(15, Math.min(94, Math.round((item.val / item.max) * 100)));
-      stickEl.style.setProperty("--h", `${pct}%`);
-    }
+    if (valEl) valEl.textContent = `GHS ${formatGhs(adj.adjMax)}`;
+    if (stickEl) stickEl.style.setProperty("--h", `${pct}%`);
   });
 }
 
-// Render 10-Region Price Table
-function renderRegionPrices(regionName) {
-  const rates = REGIONAL_RATES[regionName] || REGIONAL_RATES["Greater Accra"];
+// Render Standard Price Limit Table
+function renderPriceLimitTable() {
   const heading = document.getElementById("selectedRegionHeading");
-  const basketEl = document.getElementById("basketTotalGhs");
+  const noteEl = document.getElementById("regionalAdjustmentNote");
+  const countEl = document.getElementById("visibleItemCount");
   const tbody = document.getElementById("priceTableBody");
 
-  if (heading) heading.textContent = `${regionName} Depot Rates (GHS)`;
+  const adjInfo = REGIONAL_ADJUSTMENTS[activeRegion] || REGIONAL_ADJUSTMENTS["Greater Accra"];
+  if (heading) heading.textContent = `${activeRegion} Standard Price Limits (2026 GHS)`;
+  if (noteEl) noteEl.textContent = adjInfo.note;
 
-  const total = rates.cement + rates.steel + rates.chippings + rates.blocks + rates.boards;
-  if (basketEl) basketEl.textContent = `GHS ${total.toLocaleString("en-GH", { minimumFractionDigits: 2 })}`;
+  const filtered = activePriceCategory === "All"
+    ? GHANA_2026_MATERIALS
+    : GHANA_2026_MATERIALS.filter(m => m.category === activePriceCategory);
+
+  if (countEl) countEl.textContent = `${filtered.length} Material${filtered.length === 1 ? "" : "s"}`;
 
   if (tbody) {
-    const rows = [
-      { name: "42.5R Portland Limestone Cement", unit: "50kg Bag", price: `GHS ${rates.cement.toFixed(2)}`, status: "In Stock" },
-      { name: "16mm High-Tensile Reinforcement Steel", unit: "Metric Ton", price: `GHS ${rates.steel.toLocaleString()}`, status: "Verified Depot" },
-      { name: "20mm Granite Quarry Chippings", unit: "20-Tonne Trip", price: `GHS ${rates.chippings.toLocaleString()}`, status: "Available" },
-      { name: '6" Solid Vibrated Sandcrete Blocks', unit: "Per Block", price: `GHS ${rates.blocks.toFixed(2)}`, status: "In Stock" },
-      { name: "Wawa Timber Formwork Boards (1x12x14)", unit: "Per Board", price: `GHS ${rates.boards.toFixed(2)}`, status: "Available" }
-    ];
+    tbody.innerHTML = filtered.map(raw => {
+      const m = getAdjustedMaterial(raw, activeRegion);
+      const rangeText = m.adjMin === m.adjMax
+        ? `GHS ${formatGhs(m.adjMax)}`
+        : `GHS ${formatGhs(m.adjMin)} – ${formatGhs(m.adjMax)}`;
 
-    tbody.innerHTML = rows.map(r => `
-      <tr>
-        <td><strong>${r.name}</strong></td>
-        <td>${r.unit}</td>
-        <td><strong>${r.price}</strong></td>
-        <td>${r.status}</td>
-      </tr>
-    `).join("");
+      return `
+        <tr>
+          <td><strong>${m.name}</strong></td>
+          <td>${m.category}</td>
+          <td>${m.unit}</td>
+          <td>${rangeText}</td>
+          <td><span class="limit-pill">Max GHS ${formatGhs(m.adjMax)}</span></td>
+          <td class="muted">${m.notes}</td>
+        </tr>
+      `;
+    }).join("");
   }
 
-  updateTopIndexBars(regionName, rates);
+  updateTopIndexBars(activeRegion);
+  evaluateEscrowPriceLimit();
+}
+
+// Populate Escrow Material Selector & Check Quoted Price Against Standard Limit
+function populateEscrowMaterialSelect() {
+  const sel = document.getElementById("escrowMaterialSelect");
+  if (!sel) return;
+  sel.innerHTML = GHANA_2026_MATERIALS.map(m =>
+    `<option value="${m.id}">${m.name} (${m.unit})</option>`
+  ).join("");
+}
+
+function evaluateEscrowPriceLimit() {
+  const sel = document.getElementById("escrowMaterialSelect");
+  const quoteInput = document.getElementById("escrowQuotedUnit");
+  const qtyInput = document.getElementById("escrowQty");
+  const totalInput = document.getElementById("escrowAmountGhs");
+  const verdictEl = document.getElementById("priceLimitVerdict");
+
+  if (!sel || !verdictEl) return;
+  const baseMat = GHANA_2026_MATERIALS.find(m => m.id === sel.value);
+  if (!baseMat) return;
+
+  const adj = getAdjustedMaterial(baseMat, activeRegion);
+  const quoted = Number(quoteInput?.value || 0);
+  const qty = Math.max(1, Number(qtyInput?.value || 1));
+
+  if (quoted > 0 && totalInput) {
+    totalInput.value = (quoted * qty).toFixed(2);
+  }
+
+  if (!quoted) {
+    verdictEl.style.color = "var(--muted)";
+    verdictEl.textContent = `${activeRegion} Standard Limit for ${adj.name}: GHS ${formatGhs(adj.adjMin)} – ${formatGhs(adj.adjMax)} per ${adj.unit}.`;
+    return;
+  }
+
+  if (quoted > adj.adjMax) {
+    const overBy = (quoted - adj.adjMax).toFixed(2);
+    verdictEl.style.color = "var(--red)";
+    verdictEl.textContent = `EXCEEDS STANDARD LIMIT: Quoted GHS ${quoted.toFixed(2)} is +GHS ${overBy} above the ${activeRegion} ceiling of GHS ${formatGhs(adj.adjMax)} / ${adj.unit}.`;
+  } else {
+    verdictEl.style.color = "var(--green)";
+    verdictEl.textContent = `APPROVED WITHIN LIMIT: Quoted GHS ${quoted.toFixed(2)} is within the ${activeRegion} ceiling of GHS ${formatGhs(adj.adjMax)} / ${adj.unit}.`;
+  }
 }
 
 // Render Tenders by Sector
@@ -221,31 +325,54 @@ document.addEventListener("DOMContentLoaded", () => {
     menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
   }
 
-  // 2. Tenders Filter Tabs
-  renderTenders("All");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  filterButtons.forEach(btn => {
+  // 2. 2026 Standard Price Limit Table & Region Sync
+  const regionSelect = document.getElementById("regionSelect");
+  const savedRegion = localStorage.getItem(STORAGE_KEYS.region);
+  if (savedRegion && REGIONAL_ADJUSTMENTS[savedRegion]) {
+    activeRegion = savedRegion;
+    if (regionSelect) regionSelect.value = savedRegion;
+  }
+
+  populateEscrowMaterialSelect();
+  renderPriceLimitTable();
+
+  if (regionSelect) {
+    regionSelect.addEventListener("change", (e) => {
+      activeRegion = e.target.value;
+      localStorage.setItem(STORAGE_KEYS.region, activeRegion);
+      renderPriceLimitTable();
+    });
+  }
+
+  const priceCatButtons = document.querySelectorAll(".price-cat-btn");
+  priceCatButtons.forEach(btn => {
     btn.addEventListener("click", () => {
-      filterButtons.forEach(b => b.classList.remove("active"));
+      priceCatButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePriceCategory = btn.dataset.category || "All";
+      renderPriceLimitTable();
+    });
+  });
+
+  // Escrow Price Limit Live Checker
+  ["escrowMaterialSelect", "escrowQuotedUnit", "escrowQty"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", evaluateEscrowPriceLimit);
+      el.addEventListener("change", evaluateEscrowPriceLimit);
+    }
+  });
+
+  // 3. Tenders Filter Tabs
+  renderTenders("All");
+  const tenderButtons = document.querySelectorAll(".tender-cat-btn");
+  tenderButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tenderButtons.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderTenders(btn.dataset.sector || "All");
     });
   });
-
-  // 3. 10-Region Price Board & Bar Graph Sync (with saved region memory)
-  const regionSelect = document.getElementById("regionSelect");
-  const savedRegion = localStorage.getItem(STORAGE_KEYS.region) || "Greater Accra";
-  if (regionSelect && REGIONAL_RATES[savedRegion]) {
-    regionSelect.value = savedRegion;
-  }
-  renderRegionPrices(REGIONAL_RATES[savedRegion] ? savedRegion : "Greater Accra");
-
-  if (regionSelect) {
-    regionSelect.addEventListener("change", (e) => {
-      localStorage.setItem(STORAGE_KEYS.region, e.target.value);
-      renderRegionPrices(e.target.value);
-    });
-  }
 
   // 4. Escrow Camera Photo Capture Preview
   const photoInput = document.getElementById("escrowDeliveryPhoto");
@@ -301,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const channel = document.getElementById("escrowChannel")?.value || "MTN MoMo";
 
       if (!retailer || !phone || !address || amount <= 0) {
-        alert("Please fill in Retailer Name, Contact, Physical Address, and GHS Amount.");
+        alert("Please fill in Retailer Name, Contact, Physical Address, and Total GHS Amount.");
         return;
       }
 
