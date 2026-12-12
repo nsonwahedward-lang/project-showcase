@@ -36,6 +36,13 @@ const BUILDGH_ESCROW_ACCOUNT = {
   bankAccount: "1011130000000"
 };
 
+const STORAGE_KEYS = {
+  theme: "buildgh_theme",
+  region: "buildgh_selected_region",
+  escrowLogs: "buildgh_escrow_logs_v1",
+  siteLogs: "buildgh_site_logs_v1"
+};
+
 let latestOverLimitPayload = null;
 
 function formatGhanaPhoneForWa(rawPhone) {
@@ -44,6 +51,23 @@ function formatGhanaPhoneForWa(rawPhone) {
     return "233" + digits.slice(1);
   }
   return digits;
+}
+
+function loadSavedList(key) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveList(key, items) {
+  try {
+    localStorage.setItem(key, JSON.stringify(items.slice(0, 30)));
+  } catch {
+    // Ignore storage quota errors
+  }
 }
 
 // Update Vertical Bar Graph at Top of Page
@@ -158,17 +182,34 @@ function sendMaterialAlertToBoss(payload) {
   window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
 }
 
+function attachClearButton(listEl, label, onClear) {
+  if (!listEl || !listEl.parentElement) return;
+  const header = listEl.parentElement.querySelector("h4");
+  if (!header) return;
+
+  header.style.display = "flex";
+  header.style.justifyContent = "space-between";
+  header.style.alignItems = "center";
+
+  const clearBtn = document.createElement("button");
+  clearBtn.type = "button";
+  clearBtn.textContent = label;
+  clearBtn.className = "btn btn-outline btn-sm";
+  clearBtn.addEventListener("click", onClear);
+  header.appendChild(clearBtn);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Dark Mode Toggle
   const themeToggleBtn = document.getElementById("themeToggleBtn");
-  if (localStorage.getItem("buildgh_theme") === "dark") {
+  if (localStorage.getItem(STORAGE_KEYS.theme) === "dark") {
     document.body.classList.add("dark-mode");
     if (themeToggleBtn) themeToggleBtn.textContent = "Light Mode";
   }
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem("buildgh_theme", isDark ? "dark" : "light");
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
       themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
     });
   }
@@ -191,11 +232,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. 10-Region Price Board & Bar Graph Sync
+  // 3. 10-Region Price Board & Bar Graph Sync (with saved region memory)
   const regionSelect = document.getElementById("regionSelect");
-  renderRegionPrices("Greater Accra");
+  const savedRegion = localStorage.getItem(STORAGE_KEYS.region) || "Greater Accra";
+  if (regionSelect && REGIONAL_RATES[savedRegion]) {
+    regionSelect.value = savedRegion;
+  }
+  renderRegionPrices(REGIONAL_RATES[savedRegion] ? savedRegion : "Greater Accra");
+
   if (regionSelect) {
     regionSelect.addEventListener("change", (e) => {
+      localStorage.setItem(STORAGE_KEYS.region, e.target.value);
       renderRegionPrices(e.target.value);
     });
   }
@@ -217,20 +264,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Escrow Collect & Verify-to-Release Workflow
+  // 5. Persistent Escrow Collect & Verify-to-Release Workflow
   const escrowLogList = document.getElementById("escrowLogList");
-  let firstEscrowEntry = true;
+  let savedEscrowLogs = loadSavedList(STORAGE_KEYS.escrowLogs);
+
+  function renderEscrowLogs() {
+    if (!escrowLogList) return;
+    if (!savedEscrowLogs.length) {
+      escrowLogList.innerHTML = "<li>No escrow transactions logged yet.</li>";
+      return;
+    }
+    escrowLogList.innerHTML = savedEscrowLogs.map(entry => `<li>${entry}</li>`).join("");
+  }
 
   function addEscrowLog(msg) {
-    if (!escrowLogList) return;
-    if (firstEscrowEntry) {
-      escrowLogList.innerHTML = "";
-      firstEscrowEntry = false;
-    }
-    const li = document.createElement("li");
-    li.textContent = `[${new Date().toLocaleTimeString("en-GH")}] ${msg}`;
-    escrowLogList.prepend(li);
+    const line = `[${new Date().toLocaleDateString("en-GH")} ${new Date().toLocaleTimeString("en-GH")}] ${msg}`;
+    savedEscrowLogs.unshift(line);
+    saveList(STORAGE_KEYS.escrowLogs, savedEscrowLogs);
+    renderEscrowLogs();
   }
+
+  renderEscrowLogs();
+  attachClearButton(escrowLogList, "Clear Demo Logs", () => {
+    savedEscrowLogs = [];
+    saveList(STORAGE_KEYS.escrowLogs, savedEscrowLogs);
+    renderEscrowLogs();
+  });
 
   const collectBtn = document.getElementById("collectEscrowBtn");
   if (collectBtn) {
@@ -283,12 +342,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Site Material Monitoring + Auto WhatsApp Over-Limit Alert
+  // 6. Persistent Site Material Monitoring + Auto WhatsApp Over-Limit Alert
   const siteForm = document.getElementById("siteTrackerForm");
   const auditList = document.getElementById("siteAuditLogList");
   const overLimitBanner = document.getElementById("overLimitBanner");
   const activeProjectBadge = document.getElementById("activeProjectBadge");
-  let firstAuditEntry = true;
+  let savedSiteLogs = loadSavedList(STORAGE_KEYS.siteLogs);
+
+  function renderSiteLogs() {
+    if (!auditList) return;
+    if (!savedSiteLogs.length) {
+      auditList.innerHTML = "<li>No material usage entries recorded yet.</li>";
+      return;
+    }
+    auditList.innerHTML = savedSiteLogs.map(item => `<li>${item}</li>`).join("");
+  }
+
+  renderSiteLogs();
+  attachClearButton(auditList, "Clear Site Logs", () => {
+    savedSiteLogs = [];
+    saveList(STORAGE_KEYS.siteLogs, savedSiteLogs);
+    renderSiteLogs();
+    if (overLimitBanner) overLimitBanner.classList.add("hidden");
+  });
 
   if (siteForm) {
     siteForm.addEventListener("submit", (e) => {
@@ -305,18 +381,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const isOver = usedQty > limitQty;
       const payload = { project, supervisor, material, limitQty, usedQty };
+      const stamp = `${new Date().toLocaleDateString("en-GH")} ${new Date().toLocaleTimeString("en-GH")}`;
 
-      if (auditList) {
-        if (firstAuditEntry) {
-          auditList.innerHTML = "";
-          firstAuditEntry = false;
-        }
-        const li = document.createElement("li");
-        li.innerHTML = isOver
-          ? `<strong style="color: var(--red);">[OVER LIMIT]</strong> ${material}: Used <strong>${usedQty}</strong> vs Limit <strong>${limitQty}</strong> (${supervisor})`
-          : `[OK] ${material}: Used <strong>${usedQty}</strong> / Limit <strong>${limitQty}</strong> (${supervisor})`;
-        auditList.prepend(li);
-      }
+      const logHtml = isOver
+        ? `<strong style="color: var(--red);">[OVER LIMIT - ${stamp}]</strong> ${material}: Used <strong>${usedQty}</strong> vs Limit <strong>${limitQty}</strong> (${supervisor})`
+        : `[OK - ${stamp}] ${material}: Used <strong>${usedQty}</strong> / Limit <strong>${limitQty}</strong> (${supervisor})`;
+
+      savedSiteLogs.unshift(logHtml);
+      saveList(STORAGE_KEYS.siteLogs, savedSiteLogs);
+      renderSiteLogs();
 
       if (isOver) {
         latestOverLimitPayload = payload;
